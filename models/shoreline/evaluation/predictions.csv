@@ -1,0 +1,360 @@
+split,source,category,name,expected,score,decision
+calibration,Spatial Envelope,coast,coast_art294.jpg,Shoreline visible,0.12418218702077866,Skip
+calibration,Spatial Envelope,coast,coast_art487.jpg,Other or insufficient context,0.007618210278451443,Skip
+test,Spatial Envelope,coast,coast_gre637.jpg,Other or insufficient context,0.7975292801856995,Skip
+test,Spatial Envelope,coast,coast_land100.jpg,Other or insufficient context,0.002029083203524351,Skip
+test,Spatial Envelope,coast,coast_land108.jpg,Other or insufficient context,0.9966174960136414,Pass
+calibration,Spatial Envelope,coast,coast_land111.jpg,Shoreline visible,0.06444840878248215,Skip
+calibration,Spatial Envelope,coast,coast_land112.jpg,Shoreline visible,0.9901006817817688,Pass
+calibration,Spatial Envelope,coast,coast_land114.jpg,Shoreline visible,0.9843651056289673,Pass
+calibration,Spatial Envelope,coast,coast_land115.jpg,Shoreline visible,0.9968457221984863,Pass
+calibration,Spatial Envelope,coast,coast_land253.jpg,Shoreline visible,0.8132087588310242,Skip
+calibration,Spatial Envelope,coast,coast_land258.jpg,Shoreline visible,0.9997299313545227,Pass
+calibration,Spatial Envelope,coast,coast_land277.jpg,Shoreline visible,0.9972333312034607,Pass
+test,Spatial Envelope,coast,coast_land296.jpg,Other or insufficient context,0.9997820258140564,Pass
+calibration,Spatial Envelope,coast,coast_land309.jpg,Shoreline visible,0.999955415725708,Pass
+calibration,Spatial Envelope,coast,coast_land334.jpg,Shoreline visible,0.9938381314277649,Pass
+calibration,Spatial Envelope,coast,coast_land339.jpg,Shoreline visible,0.9999775886535645,Pass
+calibration,Spatial Envelope,coast,coast_land340.jpg,Shoreline visible,0.9999980926513672,Pass
+calibration,Spatial Envelope,coast,coast_land341.jpg,Shoreline visible,0.9999809265136719,Pass
+test,Spatial Envelope,coast,coast_land367.jpg,Other or insufficient context,0.9902775287628174,Pass
+test,Spatial Envelope,coast,coast_land368.jpg,Other or insufficient context,0.9930520057678223,Pass
+calibration,Spatial Envelope,coast,coast_land369.jpg,Shoreline visible,0.9999517202377319,Pass
+test,Spatial Envelope,coast,coast_land371.jpg,Other or insufficient context,0.00013318523997440934,Skip
+test,Spatial Envelope,coast,coast_land372.jpg,Other or insufficient context,2.6534256903687492e-05,Skip
+calibration,Spatial Envelope,coast,coast_land374.jpg,Shoreline visible,0.9998382329940796,Pass
+calibration,Spatial Envelope,coast,coast_land386.jpg,Shoreline visible,0.9989351630210876,Pass
+test,Spatial Envelope,coast,coast_land480.jpg,Other or insufficient context,7.56361914682202e-05,Skip
+test,Spatial Envelope,coast,coast_land812.jpg,Other or insufficient context,0.988084614276886,Pass
+calibration,Spatial Envelope,coast,coast_land902.jpg,Shoreline visible,0.9998564720153809,Pass
+test,Spatial Envelope,coast,coast_land924.jpg,Other or insufficient context,0.06148262321949005,Skip
+test,Spatial Envelope,coast,coast_land951.jpg,Other or insufficient context,0.47554805874824524,Skip
+calibration,Spatial Envelope,coast,coast_land954.jpg,Shoreline visible,0.19740110635757446,Skip
+test,Spatial Envelope,coast,coast_nat1074.jpg,Shoreline visible,0.9999986886978149,Pass
+test,Spatial Envelope,coast,coast_nat1091.jpg,Shoreline visible,0.03415289148688316,Skip
+test,Spatial Envelope,coast,coast_nat1125.jpg,Shoreline visible,0.9997010827064514,Pass
+test,Spatial Envelope,coast,coast_nat120.jpg,Shoreline visible,0.5234341621398926,Skip
+test,Spatial Envelope,coast,coast_nat1208.jpg,Shoreline visible,0.9993626475334167,Pass
+test,Spatial Envelope,coast,coast_nat174.jpg,Shoreline visible,0.9999589920043945,Pass
+test,Spatial Envelope,coast,coast_nat186.jpg,Shoreline visible,0.9203285574913025,Pass
+test,Spatial Envelope,coast,coast_nat194.jpg,Shoreline visible,0.8578541278839111,Pass
+test,Spatial Envelope,coast,coast_nat292.jpg,Shoreline visible,0.0005850953166373074,Skip
+test,Spatial Envelope,coast,coast_nat293.jpg,Shoreline visible,0.9990895986557007,Pass
+test,Spatial Envelope,coast,coast_nat462.jpg,Shoreline visible,0.9999920129776001,Pass
+test,Spatial Envelope,coast,coast_nat472.jpg,Shoreline visible,0.9866930842399597,Pass
+test,Spatial Envelope,coast,coast_nat479.jpg,Shoreline visible,0.999955415725708,Pass
+test,Spatial Envelope,coast,coast_nat482.jpg,Shoreline visible,0.9389493465423584,Pass
+test,Spatial Envelope,coast,coast_nat496.jpg,Shoreline visible,0.999994158744812,Pass
+test,Spatial Envelope,coast,coast_nat566.jpg,Shoreline visible,1,Pass
+test,Spatial Envelope,coast,coast_nat601.jpg,Shoreline visible,0.9992291927337646,Pass
+test,Spatial Envelope,coast,coast_nat602.jpg,Shoreline visible,0.06091415509581566,Skip
+test,Spatial Envelope,coast,coast_nat605.jpg,Shoreline visible,0.9993467926979065,Pass
+test,Spatial Envelope,coast,coast_nat667.jpg,Shoreline visible,0.9999992847442627,Pass
+test,Spatial Envelope,coast,coast_nat799.jpg,Shoreline visible,0.33227843046188354,Skip
+test,Spatial Envelope,coast,coast_nat820.jpg,Shoreline visible,0.9999984502792358,Pass
+test,Spatial Envelope,coast,coast_nat890.jpg,Shoreline visible,0.9996505975723267,Pass
+test,Spatial Envelope,coast,coast_nat895.jpg,Shoreline visible,0.9999948740005493,Pass
+calibration,Spatial Envelope,coast,coast_open13.jpg,Shoreline visible,0.9995622038841248,Pass
+calibration,Spatial Envelope,coast,coast_open62.jpg,Shoreline visible,0.9999982118606567,Pass
+test,Spatial Envelope,coast,coast_osun51.jpg,Shoreline visible,0.9999250173568726,Pass
+test,Spatial Envelope,coast,coast_osun52.jpg,Shoreline visible,0.5329527854919434,Skip
+test,Spatial Envelope,coast,coast_osun56.jpg,Shoreline visible,0.9998722076416016,Pass
+calibration,Spatial Envelope,coast,coast_sun12.jpg,Shoreline visible,0.1716635823249817,Skip
+calibration,Spatial Envelope,coast,coast_sun14.jpg,Other or insufficient context,0.0001444109802832827,Skip
+calibration,Spatial Envelope,coast,coast_sun16.jpg,Shoreline visible,0.9995543360710144,Pass
+calibration,Spatial Envelope,coast,coast_sun22.jpg,Other or insufficient context,0.027420377358794212,Skip
+calibration,Spatial Envelope,coast,coast_sun3.jpg,Other or insufficient context,0.9765087962150574,Pass
+calibration,Spatial Envelope,coast,coast_sun33.jpg,Other or insufficient context,0.9459219574928284,Pass
+calibration,Spatial Envelope,coast,coast_sun34.jpg,Other or insufficient context,0.0035308143123984337,Skip
+calibration,Spatial Envelope,coast,coast_sun39.jpg,Shoreline visible,0.9999949932098389,Pass
+calibration,Spatial Envelope,coast,coast_sun42.jpg,Other or insufficient context,0.9999260902404785,Pass
+calibration,Spatial Envelope,coast,coast_sun44.jpg,Other or insufficient context,0.0011713410494849086,Skip
+calibration,Spatial Envelope,coast,coast_sun45.jpg,Shoreline visible,0.9999709129333496,Pass
+calibration,Spatial Envelope,coast,coast_sun56.jpg,Other or insufficient context,0.04092264175415039,Skip
+calibration,Spatial Envelope,coast,coast_sun59.jpg,Other or insufficient context,0.01528780348598957,Skip
+calibration,Spatial Envelope,forest,forest_natu164.jpg,Other or insufficient context,1.1109958904853556e-05,Skip
+test,Spatial Envelope,forest,forest_cdmc293.jpg,Other or insufficient context,3.241680985865969e-07,Skip
+calibration,Spatial Envelope,forest,forest_natu634.jpg,Other or insufficient context,1.709243058201082e-08,Skip
+test,Spatial Envelope,forest,forest_cdmc317.jpg,Other or insufficient context,2.630165454320377e-07,Skip
+calibration,Spatial Envelope,forest,forest_natu439.jpg,Other or insufficient context,1.3506064533430617e-06,Skip
+test,Spatial Envelope,forest,forest_cdmc283.jpg,Other or insufficient context,1.0789497073560028e-09,Skip
+test,Spatial Envelope,forest,forest_art114.jpg,Other or insufficient context,7.482598540775598e-09,Skip
+calibration,Spatial Envelope,forest,forest_natu949.jpg,Other or insufficient context,1.006603838504816e-06,Skip
+test,Spatial Envelope,forest,forest_cdmc271.jpg,Other or insufficient context,0.00026255982811562717,Skip
+calibration,Spatial Envelope,highway,highway_urb784.jpg,Other or insufficient context,1.1648195741287282e-09,Skip
+test,Spatial Envelope,highway,highway_art579.jpg,Other or insufficient context,6.880133241793374e-06,Skip
+test,Spatial Envelope,highway,highway_art813.jpg,Other or insufficient context,1.3378820717946383e-08,Skip
+test,Spatial Envelope,highway,highway_art890.jpg,Other or insufficient context,0.5863515734672546,Skip
+test,Spatial Envelope,highway,highway_art1134.jpg,Other or insufficient context,1.3348955690162256e-05,Skip
+calibration,Spatial Envelope,highway,highway_urb714.jpg,Other or insufficient context,4.502432801589684e-11,Skip
+calibration,Spatial Envelope,highway,highway_a866042.jpg,Other or insufficient context,2.7814273551030055e-08,Skip
+calibration,Spatial Envelope,highway,highway_urb744.jpg,Other or insufficient context,0.06047453731298447,Skip
+test,Spatial Envelope,insidecity,insidecity_urb376.jpg,Other or insufficient context,1.8771794882410653e-11,Skip
+test,Spatial Envelope,insidecity,insidecity_bost109.jpg,Other or insufficient context,1.6624251888280872e-12,Skip
+calibration,Spatial Envelope,insidecity,insidecity_a805082.jpg,Other or insufficient context,0.00011669724335661158,Skip
+test,Spatial Envelope,insidecity,insidecity_urb738.jpg,Other or insufficient context,4.858492985704288e-08,Skip
+calibration,Spatial Envelope,insidecity,insidecity_a248045.jpg,Other or insufficient context,4.38462981200427e-12,Skip
+calibration,Spatial Envelope,insidecity,insidecity_a463092.jpg,Other or insufficient context,6.0073548411310185e-06,Skip
+test,Spatial Envelope,insidecity,insidecity_urb849.jpg,Other or insufficient context,2.4370804112550104e-06,Skip
+test,Spatial Envelope,insidecity,insidecity_urb454.jpg,Other or insufficient context,6.427648344131676e-12,Skip
+calibration,Spatial Envelope,insidecity,insidecity_a111017.jpg,Other or insufficient context,3.975423777061865e-14,Skip
+test,Spatial Envelope,mountain,mountain_nat1046.jpg,Other or insufficient context,3.094006615356193e-07,Skip
+calibration,Spatial Envelope,mountain,mountain_natu875.jpg,Other or insufficient context,0.003060005372390151,Skip
+calibration,Spatial Envelope,mountain,mountain_natu894.jpg,Other or insufficient context,0.0016536162002012134,Skip
+test,Spatial Envelope,mountain,mountain_nat762.jpg,Other or insufficient context,0.015500222332775593,Skip
+test,Spatial Envelope,mountain,mountain_nat77.jpg,Other or insufficient context,0.4857713282108307,Skip
+test,Spatial Envelope,mountain,mountain_nat758.jpg,Other or insufficient context,2.0825447791139595e-05,Skip
+test,Spatial Envelope,mountain,mountain_nat481.jpg,Other or insufficient context,0.012595715001225471,Skip
+test,Spatial Envelope,mountain,mountain_nat1236.jpg,Other or insufficient context,1.9432218334447526e-10,Skip
+calibration,Spatial Envelope,opencountry,opencountry_open11.jpg,Other or insufficient context,2.5005118004628457e-05,Skip
+calibration,Spatial Envelope,opencountry,opencountry_fie30.jpg,Other or insufficient context,4.605618414643686e-06,Skip
+test,Spatial Envelope,opencountry,opencountry_n676082.jpg,Other or insufficient context,0.1976098120212555,Skip
+test,Spatial Envelope,opencountry,opencountry_n295071.jpg,Other or insufficient context,0.006790273357182741,Skip
+test,Spatial Envelope,opencountry,opencountry_n213059.jpg,Other or insufficient context,0.23857910931110382,Skip
+test,Spatial Envelope,opencountry,opencountry_n18026.jpg,Other or insufficient context,0.5935555696487427,Skip
+calibration,Spatial Envelope,opencountry,opencountry_fie5.jpg,Other or insufficient context,0.0065239304676651955,Skip
+calibration,Spatial Envelope,opencountry,opencountry_open55.jpg,Other or insufficient context,1.9225130643008015e-07,Skip
+calibration,Spatial Envelope,opencountry,opencountry_fie36.jpg,Other or insufficient context,7.60804368837853e-06,Skip
+test,Spatial Envelope,street,street_gre86.jpg,Other or insufficient context,2.982687014041474e-12,Skip
+calibration,Spatial Envelope,street,street_boston353.jpg,Other or insufficient context,2.8827042749396403e-12,Skip
+calibration,Spatial Envelope,street,street_boston379.jpg,Other or insufficient context,0.00013776807463727891,Skip
+calibration,Spatial Envelope,street,street_boston360.jpg,Other or insufficient context,5.6546451548955545e-11,Skip
+test,Spatial Envelope,street,street_gre219.jpg,Other or insufficient context,8.708753661788859e-13,Skip
+calibration,Spatial Envelope,street,street_boston339.jpg,Other or insufficient context,2.0458839483650237e-11,Skip
+test,Spatial Envelope,street,street_gre122.jpg,Other or insufficient context,2.2278997223457164e-12,Skip
+test,Spatial Envelope,street,street_gre295.jpg,Other or insufficient context,7.568173643335285e-09,Skip
+test,Spatial Envelope,street,street_street59.jpg,Other or insufficient context,1.8149901581665517e-09,Skip
+calibration,Spatial Envelope,tallbuilding,tallbuilding_urban693.jpg,Other or insufficient context,2.1869368815874424e-10,Skip
+test,Spatial Envelope,tallbuilding,tallbuilding_a244046.jpg,Other or insufficient context,5.783937950809559e-08,Skip
+calibration,Spatial Envelope,tallbuilding,tallbuilding_urban157.jpg,Other or insufficient context,8.934702803997663e-12,Skip
+test,Spatial Envelope,tallbuilding,tallbuilding_a487070.jpg,Other or insufficient context,0.026792479678988457,Skip
+calibration,Spatial Envelope,tallbuilding,tallbuilding_urban1059.jpg,Other or insufficient context,0.0002977565454784781,Skip
+test,Spatial Envelope,tallbuilding,tallbuilding_a462057.jpg,Other or insufficient context,1.954138753035295e-07,Skip
+test,Spatial Envelope,tallbuilding,tallbuilding_a372007.jpg,Other or insufficient context,0.005925825797021389,Skip
+test,Spatial Envelope,tallbuilding,tallbuilding_a805085.jpg,Other or insufficient context,7.287092529395522e-08,Skip
+test,Spatial Envelope,tallbuilding,tallbuilding_a526065.jpg,Other or insufficient context,2.0895633497275412e-05,Skip
+test,Places365,lake/natural,Places365_val_00006044.jpg,Other or insufficient context,5.77662285650149e-06,Skip
+test,Places365,coast,Places365_val_00036298.jpg,Shoreline visible,0.9999961853027344,Pass
+calibration,Places365,forest_path,Places365_val_00021875.jpg,Other or insufficient context,2.99889416055521e-05,Skip
+test,Places365,cliff,Places365_val_00012473.jpg,Shoreline visible,0.5431989431381226,Skip
+test,Places365,beach,Places365_val_00014416.jpg,Shoreline visible,0.6861923336982727,Skip
+test,Places365,coast,Places365_val_00019998.jpg,Shoreline visible,0.9999924898147583,Pass
+test,Places365,wave,Places365_val_00029744.jpg,Other or insufficient context,0.0006186922546476126,Skip
+calibration,Places365,coast,Places365_val_00012588.jpg,Shoreline visible,0.3509381115436554,Skip
+test,Places365,aquarium,Places365_val_00029570.jpg,Other or insufficient context,1.735369181687929e-07,Skip
+test,Places365,cliff,Places365_val_00008072.jpg,Other or insufficient context,0.8599997758865356,Pass
+test,Places365,lake/natural,Places365_val_00002598.jpg,Other or insufficient context,5.37803312994356e-09,Skip
+calibration,Places365,desert/sand,Places365_val_00023487.jpg,Other or insufficient context,0.0010785028571262956,Skip
+test,Places365,ocean,Places365_val_00028557.jpg,Shoreline visible,0.9981581568717957,Pass
+test,Places365,underwater/ocean_deep,Places365_val_00018263.jpg,Other or insufficient context,0.005185022950172424,Skip
+calibration,Places365,beach,Places365_val_00001626.jpg,Shoreline visible,0.9935181140899658,Pass
+calibration,Places365,wave,Places365_val_00035295.jpg,Other or insufficient context,8.80354709806852e-05,Skip
+test,Places365,ocean,Places365_val_00021331.jpg,Other or insufficient context,0.2166736125946045,Skip
+calibration,Places365,sandbox,Places365_val_00012897.jpg,Other or insufficient context,3.5711438146901475e-12,Skip
+calibration,Places365,lake/natural,Places365_val_00005485.jpg,Other or insufficient context,1.3954738165011804e-07,Skip
+calibration,Places365,desert/sand,Places365_val_00019858.jpg,Other or insufficient context,0.0004532954772002995,Skip
+test,Places365,ocean,Places365_val_00032290.jpg,Shoreline visible,0.07872787117958069,Skip
+test,Places365,basketball_court/indoor,Places365_val_00004055.jpg,Other or insufficient context,2.2157805917768364e-15,Skip
+test,Places365,basketball_court/indoor,Places365_val_00000472.jpg,Other or insufficient context,5.692393187928246e-06,Skip
+test,Places365,coast,Places365_val_00021722.jpg,Shoreline visible,0.010493443347513676,Skip
+test,Places365,desert/sand,Places365_val_00030437.jpg,Other or insufficient context,0.6388875842094421,Skip
+test,Places365,forest_path,Places365_val_00030390.jpg,Other or insufficient context,1.8994594092047734e-11,Skip
+calibration,Places365,underwater/ocean_deep,Places365_val_00032703.jpg,Other or insufficient context,2.4416014639427885e-05,Skip
+calibration,Places365,lake/natural,Places365_val_00021344.jpg,Other or insufficient context,1.3728145859204233e-05,Skip
+test,Places365,office,Places365_val_00007928.jpg,Other or insufficient context,2.680929687673601e-16,Skip
+test,Places365,cliff,Places365_val_00034555.jpg,Other or insufficient context,3.6051369534106925e-05,Skip
+calibration,Places365,river,Places365_val_00013784.jpg,Other or insufficient context,1.5583143522235332e-06,Skip
+test,Places365,sandbox,Places365_val_00018739.jpg,Other or insufficient context,3.196101533831097e-05,Skip
+calibration,Places365,beach_house,Places365_val_00006401.jpg,Other or insufficient context,2.0109650904487353e-06,Skip
+calibration,Places365,ocean,Places365_val_00026454.jpg,Other or insufficient context,1.0712713749573458e-18,Skip
+test,Places365,ocean,Places365_val_00015503.jpg,Other or insufficient context,0.02300247550010681,Skip
+test,Places365,river,Places365_val_00012321.jpg,Other or insufficient context,2.898484126490075e-06,Skip
+calibration,Places365,coast,Places365_val_00033155.jpg,Shoreline visible,1,Pass
+test,Places365,wave,Places365_val_00020960.jpg,Other or insufficient context,0.7872509956359863,Skip
+calibration,Places365,swimming_pool/outdoor,Places365_val_00020605.jpg,Other or insufficient context,0.8177645802497864,Skip
+calibration,Places365,forest_path,Places365_val_00007868.jpg,Other or insufficient context,5.096648436619944e-09,Skip
+test,Places365,beach_house,Places365_val_00022235.jpg,Shoreline visible,0.9997161030769348,Pass
+calibration,Places365,wave,Places365_val_00010950.jpg,Shoreline visible,0.8689320087432861,Pass
+calibration,Places365,bedroom,Places365_val_00009488.jpg,Other or insufficient context,7.580774052939887e-08,Skip
+calibration,Places365,coast,Places365_val_00028486.jpg,Other or insufficient context,1.9524603089848824e-07,Skip
+test,Places365,coast,Places365_val_00027282.jpg,Shoreline visible,0.09656665474176407,Skip
+test,Places365,street,Places365_val_00028791.jpg,Other or insufficient context,9.399002843385462e-13,Skip
+test,Places365,river,Places365_val_00034668.jpg,Other or insufficient context,0.5769025683403015,Skip
+calibration,Places365,beach,Places365_val_00010789.jpg,Shoreline visible,0.9905938506126404,Pass
+calibration,Places365,swimming_pool/outdoor,Places365_val_00008877.jpg,Other or insufficient context,6.233472049643751e-06,Skip
+test,Places365,swimming_pool/outdoor,Places365_val_00029755.jpg,Other or insufficient context,1.0497862301672711e-10,Skip
+calibration,Places365,beach_house,Places365_val_00024437.jpg,Shoreline visible,0.9977436065673828,Pass
+calibration,Places365,underwater/ocean_deep,Places365_val_00032341.jpg,Other or insufficient context,0.01087175589054823,Skip
+calibration,Places365,coast,Places365_val_00009656.jpg,Shoreline visible,0.9999854564666748,Pass
+test,Places365,coast,Places365_val_00014283.jpg,Other or insufficient context,5.0171290360342e-15,Skip
+test,Places365,desert/sand,Places365_val_00034484.jpg,Other or insufficient context,2.239206509102587e-08,Skip
+test,Places365,coast,Places365_val_00030778.jpg,Shoreline visible,0.5840145349502563,Skip
+calibration,Places365,coast,Places365_val_00016734.jpg,Shoreline visible,0.0014444804983213544,Skip
+calibration,Places365,river,Places365_val_00013644.jpg,Other or insufficient context,4.229368144592627e-08,Skip
+test,Places365,swimming_pool/outdoor,Places365_val_00016192.jpg,Other or insufficient context,0.0012392670614644885,Skip
+calibration,Places365,street,Places365_val_00030679.jpg,Other or insufficient context,6.821454512362379e-11,Skip
+test,Places365,beach,Places365_val_00021345.jpg,Other or insufficient context,0.9158765077590942,Pass
+test,Places365,lake/natural,Places365_val_00002205.jpg,Other or insufficient context,0.5010044574737549,Skip
+test,Places365,lake/natural,Places365_val_00010002.jpg,Other or insufficient context,0.00255156890489161,Skip
+test,Places365,beach,Places365_val_00003783.jpg,Shoreline visible,0.9990758895874023,Pass
+test,Places365,beach,Places365_val_00024249.jpg,Shoreline visible,0.9997652173042297,Pass
+calibration,Places365,wave,Places365_val_00003210.jpg,Other or insufficient context,0.0018679588101804256,Skip
+calibration,Places365,lake/natural,Places365_val_00002167.jpg,Other or insufficient context,8.543321605714027e-10,Skip
+test,Places365,coast,Places365_val_00017652.jpg,Shoreline visible,0.9999643564224243,Pass
+test,Places365,coast,Places365_val_00001939.jpg,Shoreline visible,0.9996418952941895,Pass
+calibration,Places365,office,Places365_val_00003568.jpg,Other or insufficient context,6.142594770608412e-07,Skip
+test,Places365,beach_house,Places365_val_00033014.jpg,Other or insufficient context,2.0111599951633252e-05,Skip
+test,Places365,beach,Places365_val_00018727.jpg,Shoreline visible,0.4939803183078766,Skip
+test,Places365,swimming_pool/outdoor,Places365_val_00027424.jpg,Other or insufficient context,6.403868155757664e-06,Skip
+test,Places365,coast,Places365_val_00020116.jpg,Shoreline visible,0.999799907207489,Pass
+test,Places365,cliff,Places365_val_00021922.jpg,Other or insufficient context,0.6556516885757446,Skip
+test,Places365,beach_house,Places365_val_00030148.jpg,Other or insufficient context,4.797392705313541e-09,Skip
+calibration,Places365,wave,Places365_val_00030010.jpg,Shoreline visible,0.19994166493415833,Skip
+test,Places365,street,Places365_val_00000890.jpg,Other or insufficient context,4.899456708395977e-12,Skip
+test,Places365,wave,Places365_val_00013073.jpg,Shoreline visible,1,Pass
+test,Places365,underwater/ocean_deep,Places365_val_00010093.jpg,Other or insufficient context,0.00010334554099244997,Skip
+test,Places365,kitchen,Places365_val_00000266.jpg,Other or insufficient context,1.1244858397294749e-13,Skip
+calibration,Places365,bedroom,Places365_val_00016751.jpg,Other or insufficient context,5.32715027645736e-09,Skip
+calibration,Places365,river,Places365_val_00011915.jpg,Other or insufficient context,9.746572322910652e-05,Skip
+test,Places365,park,Places365_val_00033516.jpg,Other or insufficient context,6.883605237817392e-06,Skip
+calibration,Places365,wave,Places365_val_00008538.jpg,Other or insufficient context,0.001313165295869112,Skip
+test,Places365,bedroom,Places365_val_00033053.jpg,Other or insufficient context,6.198835715565121e-12,Skip
+calibration,Places365,river,Places365_val_00007721.jpg,Other or insufficient context,7.2353054747509304e-06,Skip
+test,Places365,beach,Places365_val_00020191.jpg,Other or insufficient context,0.5226411819458008,Skip
+test,Places365,river,Places365_val_00031145.jpg,Other or insufficient context,0.01178776565939188,Skip
+calibration,Places365,beach,Places365_val_00011576.jpg,Shoreline visible,0.9999769926071167,Pass
+test,Places365,desert/sand,Places365_val_00008639.jpg,Other or insufficient context,0.646098792552948,Skip
+test,Places365,beach,Places365_val_00024059.jpg,Shoreline visible,1,Pass
+calibration,Places365,park,Places365_val_00025487.jpg,Other or insufficient context,4.1627989250114794e-11,Skip
+test,Places365,beach_house,Places365_val_00011852.jpg,Other or insufficient context,3.164101144648157e-05,Skip
+test,Places365,lake/natural,Places365_val_00031304.jpg,Other or insufficient context,0.9934672713279724,Pass
+test,Places365,wave,Places365_val_00022206.jpg,Other or insufficient context,0.0030595033895224333,Skip
+calibration,Places365,street,Places365_val_00015189.jpg,Other or insufficient context,5.766090716008421e-09,Skip
+calibration,Places365,basketball_court/indoor,Places365_val_00035060.jpg,Other or insufficient context,5.214957710109047e-08,Skip
+test,Places365,forest_path,Places365_val_00000245.jpg,Other or insufficient context,0.00023691474052611738,Skip
+test,Places365,coast,Places365_val_00023136.jpg,Shoreline visible,0.9999984502792358,Pass
+test,Places365,beach_house,Places365_val_00030793.jpg,Other or insufficient context,8.530516788596287e-05,Skip
+test,Places365,cliff,Places365_val_00033236.jpg,Shoreline visible,0.8827199935913086,Pass
+test,Places365,lake/natural,Places365_val_00015826.jpg,Other or insufficient context,0.6271550059318542,Skip
+test,Places365,swimming_pool/indoor,Places365_val_00028935.jpg,Other or insufficient context,1.836705093571922e-11,Skip
+calibration,Places365,sandbox,Places365_val_00022542.jpg,Other or insufficient context,5.742905716260695e-18,Skip
+test,Places365,park,Places365_val_00013059.jpg,Other or insufficient context,1.077638103197387e-06,Skip
+calibration,Places365,beach,Places365_val_00017196.jpg,Shoreline visible,0.06009992957115173,Skip
+test,Places365,river,Places365_val_00007296.jpg,Other or insufficient context,4.361983485523524e-07,Skip
+test,Places365,sandbox,Places365_val_00009858.jpg,Other or insufficient context,9.983124073187355e-06,Skip
+calibration,Places365,swimming_pool/outdoor,Places365_val_00036210.jpg,Other or insufficient context,0.0005097280954942107,Skip
+test,Places365,coast,Places365_val_00017724.jpg,Other or insufficient context,5.954906706628904e-12,Skip
+test,Places365,beach,Places365_val_00001052.jpg,Shoreline visible,0.9996336698532104,Pass
+test,Places365,beach,Places365_val_00022791.jpg,Shoreline visible,0.9999549388885498,Pass
+calibration,Places365,office,Places365_val_00009240.jpg,Other or insufficient context,4.13987145293504e-05,Skip
+calibration,Places365,coast,Places365_val_00009995.jpg,Other or insufficient context,0.2582607865333557,Skip
+calibration,Places365,beach,Places365_val_00010983.jpg,Shoreline visible,0.6335296630859375,Skip
+calibration,Places365,coast,Places365_val_00031335.jpg,Other or insufficient context,0.1769678294658661,Skip
+calibration,Places365,ocean,Places365_val_00021905.jpg,Shoreline visible,0.0002055096992990002,Skip
+test,Places365,kitchen,Places365_val_00001370.jpg,Other or insufficient context,2.328714647601305e-14,Skip
+calibration,Places365,coast,Places365_val_00020020.jpg,Shoreline visible,0.999783456325531,Pass
+test,Places365,beach_house,Places365_val_00029765.jpg,Shoreline visible,0.9991267323493958,Pass
+calibration,Places365,desert/sand,Places365_val_00031174.jpg,Other or insufficient context,9.350741752081615e-13,Skip
+test,Places365,beach,Places365_val_00025777.jpg,Other or insufficient context,0.9864116311073303,Pass
+calibration,Places365,desert/sand,Places365_val_00007523.jpg,Other or insufficient context,0.0009701484814286232,Skip
+calibration,Places365,sandbox,Places365_val_00002979.jpg,Other or insufficient context,0.8673523664474487,Pass
+calibration,Places365,park,Places365_val_00014273.jpg,Other or insufficient context,1.0286148608429357e-06,Skip
+calibration,Places365,kitchen,Places365_val_00015434.jpg,Other or insufficient context,1.0779005184084756e-13,Skip
+test,Places365,wave,Places365_val_00011013.jpg,Shoreline visible,0.9998700618743896,Pass
+calibration,Places365,beach_house,Places365_val_00014208.jpg,Other or insufficient context,0.0012810413027182221,Skip
+calibration,Places365,coast,Places365_val_00021107.jpg,Shoreline visible,0.9999974966049194,Pass
+test,Places365,coast,Places365_val_00020326.jpg,Shoreline visible,0.9998857975006104,Pass
+calibration,Places365,cliff,Places365_val_00028307.jpg,Other or insufficient context,9.235565130438772e-07,Skip
+calibration,Places365,beach_house,Places365_val_00007137.jpg,Other or insufficient context,1.7608635971555486e-06,Skip
+calibration,Places365,beach_house,Places365_val_00028694.jpg,Shoreline visible,0.011435355059802532,Skip
+test,Places365,cliff,Places365_val_00036353.jpg,Shoreline visible,0.9996971487998962,Pass
+calibration,Places365,lake/natural,Places365_val_00009569.jpg,Other or insufficient context,5.907591082987551e-10,Skip
+calibration,Places365,swimming_pool/outdoor,Places365_val_00001071.jpg,Other or insufficient context,0.005739379674196243,Skip
+calibration,Places365,river,Places365_val_00000720.jpg,Other or insufficient context,0.8991380333900452,Pass
+test,Places365,river,Places365_val_00011432.jpg,Other or insufficient context,1.8363826370659808e-07,Skip
+calibration,Places365,beach,Places365_val_00020314.jpg,Shoreline visible,0.9797891974449158,Pass
+calibration,Places365,ocean,Places365_val_00006739.jpg,Other or insufficient context,0.044993702322244644,Skip
+test,Places365,beach,Places365_val_00019009.jpg,Shoreline visible,0.9999194145202637,Pass
+test,Places365,bedroom,Places365_val_00008292.jpg,Other or insufficient context,2.196078457972206e-10,Skip
+test,Places365,beach,Places365_val_00009768.jpg,Shoreline visible,0.9999927282333374,Pass
+calibration,Places365,parking_lot,Places365_val_00005153.jpg,Other or insufficient context,8.325066191972041e-10,Skip
+calibration,Places365,cliff,Places365_val_00006829.jpg,Shoreline visible,0.9998475313186646,Pass
+test,Places365,sandbox,Places365_val_00017798.jpg,Other or insufficient context,4.6517059648643055e-10,Skip
+calibration,Places365,beach,Places365_val_00004287.jpg,Other or insufficient context,0.0042975060641765594,Skip
+calibration,Places365,basketball_court/indoor,Places365_val_00009803.jpg,Other or insufficient context,6.014934661457971e-10,Skip
+test,Places365,desert/sand,Places365_val_00019652.jpg,Other or insufficient context,1.0139202366588052e-08,Skip
+test,Places365,sandbox,Places365_val_00018136.jpg,Other or insufficient context,2.896312878419849e-07,Skip
+test,Places365,office,Places365_val_00029909.jpg,Other or insufficient context,6.747915756982054e-14,Skip
+test,Places365,coast,Places365_val_00004977.jpg,Other or insufficient context,0.7542134523391724,Skip
+calibration,Places365,desert/sand,Places365_val_00025627.jpg,Other or insufficient context,0.011042272672057152,Skip
+calibration,Places365,beach,Places365_val_00033124.jpg,Shoreline visible,0.004496987443417311,Skip
+calibration,Places365,parking_lot,Places365_val_00027262.jpg,Other or insufficient context,2.355931246711407e-05,Skip
+calibration,Places365,aquarium,Places365_val_00015464.jpg,Other or insufficient context,1.649835212447215e-05,Skip
+calibration,Places365,beach,Places365_val_00017849.jpg,Shoreline visible,1,Pass
+calibration,Places365,lake/natural,Places365_val_00036371.jpg,Other or insufficient context,8.060160325840116e-06,Skip
+test,Places365,desert/sand,Places365_val_00023391.jpg,Other or insufficient context,0.05093298479914665,Skip
+test,Places365,coast,Places365_val_00013474.jpg,Other or insufficient context,0.9905290007591248,Pass
+calibration,Places365,swimming_pool/indoor,Places365_val_00026597.jpg,Other or insufficient context,0.0009326912113465369,Skip
+test,Places365,aquarium,Places365_val_00029758.jpg,Other or insufficient context,1.2440490803310167e-13,Skip
+test,Places365,sandbox,Places365_val_00001790.jpg,Other or insufficient context,7.120294412743533e-06,Skip
+test,Places365,beach,Places365_val_00026550.jpg,Shoreline visible,0.9755728244781494,Pass
+test,Places365,river,Places365_val_00005946.jpg,Other or insufficient context,1.1505076003004433e-08,Skip
+test,Places365,ocean,Places365_val_00023380.jpg,Shoreline visible,0.9876359105110168,Pass
+calibration,Places365,beach,Places365_val_00005658.jpg,Other or insufficient context,0.052926402539014816,Skip
+calibration,Places365,aquarium,Places365_val_00015690.jpg,Other or insufficient context,5.3012292228508603e-14,Skip
+calibration,Places365,beach,Places365_val_00007910.jpg,Shoreline visible,0.9999946355819702,Pass
+test,Places365,wave,Places365_val_00000605.jpg,Other or insufficient context,1.8313965483685024e-05,Skip
+calibration,Places365,coast,Places365_val_00011176.jpg,Shoreline visible,0.9956087470054626,Pass
+test,Places365,beach,Places365_val_00027421.jpg,Shoreline visible,0.9999598264694214,Pass
+test,Places365,swimming_pool/outdoor,Places365_val_00007226.jpg,Other or insufficient context,1.3714441138290567e-08,Skip
+calibration,Places365,cliff,Places365_val_00010180.jpg,Shoreline visible,0.9999825954437256,Pass
+calibration,Places365,coast,Places365_val_00031821.jpg,Shoreline visible,0.9999837875366211,Pass
+test,Places365,coast,Places365_val_00030213.jpg,Shoreline visible,2.3739595178540185e-07,Skip
+calibration,Places365,swimming_pool/indoor,Places365_val_00036458.jpg,Other or insufficient context,1.4294769812295272e-09,Skip
+test,Places365,parking_lot,Places365_val_00001128.jpg,Other or insufficient context,2.2114964026709316e-10,Skip
+calibration,Places365,ocean,Places365_val_00003392.jpg,Shoreline visible,0.9999889135360718,Pass
+test,Places365,swimming_pool/outdoor,Places365_val_00024152.jpg,Other or insufficient context,3.0048525889725397e-09,Skip
+calibration,Places365,kitchen,Places365_val_00001940.jpg,Other or insufficient context,2.6567166869218006e-11,Skip
+test,Places365,parking_lot,Places365_val_00013354.jpg,Other or insufficient context,0.001021484611555934,Skip
+test,Places365,swimming_pool/indoor,Places365_val_00022956.jpg,Other or insufficient context,1.6300132799074163e-08,Skip
+calibration,Places365,sandbox,Places365_val_00015267.jpg,Other or insufficient context,1.1426586673385364e-12,Skip
+calibration,Places365,cliff,Places365_val_00009968.jpg,Other or insufficient context,5.6522076192777604e-05,Skip
+calibration,Places365,coast,Places365_val_00034227.jpg,Other or insufficient context,0.00021392303460743278,Skip
+calibration,Places365,coast,Places365_val_00009493.jpg,Shoreline visible,0.9999701976776123,Pass
+calibration,TrashNet,cardboard,cardboard204.jpg,Other or insufficient context,0.0004806173383258283,Skip
+test,TrashNet,cardboard,cardboard393.jpg,Other or insufficient context,4.027785483612378e-12,Skip
+calibration,TrashNet,cardboard,cardboard179.jpg,Other or insufficient context,4.218288086121902e-05,Skip
+test,TrashNet,cardboard,cardboard348.jpg,Other or insufficient context,2.7814751391019854e-08,Skip
+test,TrashNet,glass,glass394.jpg,Other or insufficient context,4.493677023369169e-13,Skip
+calibration,TrashNet,glass,glass146.jpg,Other or insufficient context,3.0947129303626753e-09,Skip
+test,TrashNet,glass,glass368.jpg,Other or insufficient context,3.282512625446543e-05,Skip
+calibration,TrashNet,glass,glass19.jpg,Other or insufficient context,2.642631216076552e-07,Skip
+calibration,TrashNet,metal,metal338.jpg,Other or insufficient context,2.8433655430148974e-08,Skip
+test,TrashNet,metal,metal300.jpg,Other or insufficient context,1.3136544532287714e-13,Skip
+test,TrashNet,metal,metal206.jpg,Other or insufficient context,1.974794633374799e-10,Skip
+calibration,TrashNet,metal,metal363.jpg,Other or insufficient context,2.672783665940738e-14,Skip
+test,TrashNet,paper,paper127.jpg,Other or insufficient context,1.1565629530474464e-11,Skip
+test,TrashNet,paper,paper492.jpg,Other or insufficient context,5.42617435428383e-08,Skip
+calibration,TrashNet,paper,paper154.jpg,Other or insufficient context,6.57568721695867e-11,Skip
+calibration,TrashNet,paper,paper364.jpg,Other or insufficient context,1.9312660359815936e-09,Skip
+calibration,TrashNet,plastic,plastic275.jpg,Other or insufficient context,7.453832222381607e-05,Skip
+test,TrashNet,plastic,plastic131.jpg,Other or insufficient context,6.186074301695044e-07,Skip
+calibration,TrashNet,plastic,plastic79.jpg,Other or insufficient context,1.15424836621969e-06,Skip
+test,TrashNet,plastic,plastic38.jpg,Other or insufficient context,6.460949136810612e-11,Skip
+test,TrashNet,trash,trash65.jpg,Other or insufficient context,0.000433514331234619,Skip
+test,TrashNet,trash,trash26.jpg,Other or insufficient context,0.018048733472824097,Skip
+calibration,TrashNet,trash,trash98.jpg,Other or insufficient context,5.822257165277733e-08,Skip
+calibration,TrashNet,trash,trash79.jpg,Other or insufficient context,3.5966546420240775e-05,Skip
+external,Wikimedia Commons or synthetic,Ocean Eye probes,mandrem,Shoreline visible,0.9016683101654053,Pass
+external,Wikimedia Commons or synthetic,Ocean Eye probes,benaulim,Shoreline visible,0.9997292160987854,Pass
+external,Wikimedia Commons or synthetic,Ocean Eye probes,anjuna,Shoreline visible,0.6022225022315979,Skip
+external,Wikimedia Commons or synthetic,Ocean Eye probes,versova,Shoreline visible,0.4334346354007721,Skip
+external,Wikimedia Commons or synthetic,Ocean Eye probes,scattered,Shoreline visible,0.8922073841094971,Pass
+external,Wikimedia Commons or synthetic,Ocean Eye probes,fort,Other or insufficient context,1.3129514364607076e-08,Skip
+external,Wikimedia Commons or synthetic,Ocean Eye probes,hawaii,Other or insufficient context,9.259538558126224e-08,Skip
+external,Wikimedia Commons or synthetic,Ocean Eye probes,debris,Other or insufficient context,5.938460227034037e-12,Skip
+external,Wikimedia Commons or synthetic,Ocean Eye probes,floating,Other or insufficient context,1.2289160574580071e-12,Skip
+external,Wikimedia Commons or synthetic,Ocean Eye probes,jetsam,Shoreline visible,0.9959083795547485,Pass
+external,Wikimedia Commons or synthetic,Ocean Eye probes,gray,Other or insufficient context,8.573611921747215e-06,Skip
+external,Wikimedia Commons or synthetic,Ocean Eye probes,blue,Other or insufficient context,0.0002690601395443082,Skip
+external,Wikimedia Commons or synthetic,Ocean Eye probes,checker,Other or insufficient context,2.3907629873612347e-15,Skip
