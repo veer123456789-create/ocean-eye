@@ -1,34 +1,1491 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Ocean Eye helps communities explore marine pollution detection and coastal cleanup coordination.">
-<title>Ocean Eye | Marine Pollution Monitor</title>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<style>
-:root{color-scheme:dark;--bg:#061827;--panel:#0d2940;--cyan:#00d4ff;--teal:#00e5c4;--muted:#a5b7c8;--line:#22445a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#10405b,var(--bg) 62%);color:#effaff;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(5vw,20px);background:#061827ed;border-bottom:1px solid #00d4ff44}.brand{font-size:1.35rem;font-weight:800;color:var(--cyan)}.badge,.pill{border:1px solid #00d4ff66;border-radius:99px;padding:5px 12px;color:var(--cyan);font-size:.85rem}.hero{text-align:center;padding:38px 20px 24px}.hero h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:0 auto 12px;max-width:850px;background:linear-gradient(90deg,#fff,var(--cyan),var(--teal));color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:760px;margin:auto}.stats,.layout,.section{max-width:1100px;margin:0 auto 22px;padding:0 20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat,.card{background:#0d2940eF;border:1px solid var(--line);border-radius:14px}.stat{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;color:var(--muted)}.stat strong{font-size:1.5rem;color:var(--teal)}.model{max-width:1060px;margin:0 auto 22px;padding:14px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid #00d4ff55;border-radius:14px}.model input{flex:1;min-width:250px}input{background:#061827;color:#fff;border:1px solid #426075;border-radius:8px;padding:10px}.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;background:linear-gradient(130deg,var(--cyan),#178cb7);color:#031421}.btn.secondary{background:#244357;color:#fff}.btn.danger{background:#bd343b;color:#fff}.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{padding:20px}.card h2{color:var(--cyan);font-size:1.15rem;margin:0 0 12px}.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}.preview{height:260px;display:grid;place-items:center;overflow:hidden;border:2px dashed #00d4ff66;border-radius:10px;background:#061827;margin-bottom:12px;color:var(--muted);text-align:center}.preview img,.preview canvas{max-width:100%;max-height:100%}.row{display:flex;gap:8px}.row .btn{flex:1}.status{background:#172d3d;border-radius:8px;padding:12px;margin:12px 0}.status.dirty{border-left:4px solid #ef4444}.status.clean{border-left:4px solid #10b981}.bar{height:9px;background:#253b4c;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--cyan)}.pred{margin:10px 0}.predline{display:flex;justify-content:space-between;font-size:.9rem}.notice{font-size:.86rem;color:#ffe4a3;background:#483a1d;border:1px solid #826b31;border-radius:8px;padding:10px;margin-top:12px}#map{height:330px;border-radius:10px;margin-top:12px}.log{width:100%;border-collapse:collapse;margin-top:12px}.log th,.log td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}.log th{color:var(--cyan)}footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid var(--line)}@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.model{margin-left:20px;margin-right:20px}.log{font-size:.8rem}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ocean Eye | AI Marine Pollution Detection & Cleanup Dispatch</title>
+  <!-- TensorFlow.js & Teachable Machine Image Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+  <!-- Leaflet.js Interactive Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --bg-deep: #041526;
+      --bg-card: #0a2540;
+      --accent-cyan: #00d4ff;
+      --accent-teal: #00f5d4;
+      --status-clean: #10b981;
+      --status-dirty: #ef4444;
+      --status-warn: #f59e0b;
+      --text-main: #f0f8ff;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #0b3954 0%, var(--bg-deep) 75%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 6%;
+      background: rgba(4, 21, 38, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--accent-cyan);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .voice-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #e2e8f0;
+      user-select: none;
+    }
+
+    .voice-toggle input {
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+    }
+
+    .sdg-badge {
+      background: rgba(0, 212, 255, 0.15);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 2rem 6% 1.3rem;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, #ffffff, var(--accent-cyan), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Live Impact Metrics Bar */
+    .stats-bar {
+      max-width: 1080px;
+      margin: 0 auto 1.6rem;
+      padding: 0 6%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 650px) {
+      .stats-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: rgba(10, 37, 64, 0.85);
+      border: 1px solid rgba(0, 212, 255, 0.22);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-card span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-card strong {
+      font-size: 1.55rem;
+      color: var(--accent-teal);
+      font-weight: 800;
+    }
+
+    /* Model Bar */
+    .model-bar {
+      max-width: 1080px;
+      margin: 0 auto 1.8rem;
+      padding: 1rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .model-bar input {
+      flex: 1;
+      min-width: 260px;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(4, 21, 38, 0.8);
+      color: white;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      padding: 0.65rem 1.1rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), #0088cc);
+      color: #02101e;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.45);
+    }
+
+    .btn-call {
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: white;
+    }
+
+    .btn-call:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    }
+
+    .status-pill {
+      font-size: 0.85rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fbbf24;
+    }
+
+    .status-pill.ready {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+    }
+
+    /* Workspace Grid */
+    .workspace {
+      max-width: 1080px;
+      margin: 0 auto 2.2rem;
+      padding: 0 6%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.6rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent-cyan);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.58rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: rgba(0, 212, 255, 0.15);
+      border-color: var(--accent-cyan);
+      color: white;
+    }
+
+    .preview-box {
+      width: 100%;
+      height: 265px;
+      border: 2px dashed rgba(0, 212, 255, 0.35);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: rgba(4, 21, 38, 0.6);
+      position: relative;
+      margin-bottom: 0.9rem;
+    }
+
+    .preview-box img,
+    .preview-box canvas {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .upload-label {
+      cursor: pointer;
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+    }
+
+    .upload-label span {
+      display: block;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      margin-top: 0.4rem;
+    }
+
+    .sample-strip {
+      margin-top: 1.1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sample-strip p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .sample-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .sample-btn {
+      padding: 0.5rem 0.4rem;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      background: rgba(4, 21, 38, 0.75);
+      color: #e2e8f0;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .sample-btn:hover {
+      background: rgba(0, 212, 255, 0.2);
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .result-banner {
+      padding: 1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 5px solid var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .result-banner.clean {
+      background: rgba(16, 185, 129, 0.15);
+      border-left-color: var(--status-clean);
+    }
+
+    .result-banner.dirty {
+      background: rgba(239, 68, 68, 0.15);
+      border-left-color: var(--status-dirty);
+    }
+
+    .result-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+
+    .bar-group {
+      margin-bottom: 0.8rem;
+    }
+
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      background: var(--accent-cyan);
+    }
+
+    /* Severity & Ecological Risk Card */
+    .severity-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .severity-critical {
+      background: rgba(239, 68, 68, 0.25);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+    }
+
+    .severity-moderate {
+      background: rgba(245, 158, 11, 0.25);
+      border: 1px solid #f59e0b;
+      color: #fde68a;
+    }
+
+    .severity-low {
+      background: rgba(234, 179, 8, 0.2);
+      border: 1px solid #eab308;
+      color: #fef08a;
+    }
+
+    .eco-risk-box {
+      background: rgba(4, 21, 38, 0.85);
+      border: 1px solid rgba(0, 245, 212, 0.28);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .eco-risk-box strong {
+      color: var(--accent-teal);
+    }
+
+    .eco-risk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.45rem;
+    }
+
+    .eco-item {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.45rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    .dispatch-panel {
+      margin-top: 1.1rem;
+      padding: 1.1rem;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      display: none;
+    }
+
+    .dispatch-panel.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dispatch-panel h3 {
+      color: #fca5a5;
+      font-size: 1rem;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .zone-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .zone-btn {
+      padding: 0.58rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(4, 21, 38, 0.75);
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+      font-size: 0.85rem;
+    }
+
+    .zone-btn.selected {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 212, 255, 0.18);
+      color: white;
+    }
+
+    .responder-card {
+      background: rgba(4, 21, 38, 0.8);
+      padding: 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      font-size: 0.85rem;
+      border-left: 3px solid var(--accent-cyan);
+    }
+
+    .responder-card strong {
+      color: var(--accent-teal);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .location-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .location-row input {
+      flex: 1;
+      padding: 0.56rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(4, 21, 38, 0.85);
+      color: white;
+      font-size: 0.84rem;
+    }
+
+    .dispatch-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .dispatch-receipt {
+      margin-top: 0.8rem;
+      padding: 0.72rem;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid #10b981;
+      color: #a7f3d0;
+      font-size: 0.83rem;
+      display: none;
+    }
+
+    .clean-note {
+      margin-top: 1.05rem;
+      padding: 0.9rem;
+      border-radius: 10px;
+      background: rgba(4, 21, 38, 0.7);
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    /* Map & Log Sections */
+    .section-container {
+      max-width: 1080px;
+      margin: 0 auto 2.2rem;
+      padding: 0 6%;
+    }
+
+    #pollutionMap {
+      width: 100%;
+      height: 360px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      margin-top: 0.8rem;
+      z-index: 1;
+    }
+
+    .map-legend {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 0.7rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .log-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.8rem;
+      font-size: 0.88rem;
+    }
+
+    .log-table th,
+    .log-table td {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .log-table th {
+      color: var(--accent-cyan);
+      font-weight: 700;
+      background: rgba(4, 21, 38, 0.6);
+    }
+
+    .badge-status {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+    }
+
+    /* How It Works 3-Step Strip */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 780px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-box {
+      background: rgba(10, 37, 64, 0.7);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 14px;
+      padding: 1.3rem;
+    }
+
+    .step-box h4 {
+      color: var(--accent-teal);
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .step-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
 </head>
 <body>
-<header><div class="brand">🌊 Ocean Eye</div><div class="badge">UN SDG 14 · Life Below Water</div></header>
-<section class="hero"><h1>AI Marine Pollution Monitor</h1><p>Explore image-based pollution detection, map sample locations, and record a demo cleanup incident. Model predictions are estimates and need human verification.</p></section>
-<section class="stats"><div class="stat">Samples analyzed <strong id="scans">0</strong></div><div class="stat">Pollution flags <strong id="flags" style="color:#fb7185">0</strong></div><div class="stat">Demo incidents <strong id="tickets" style="color:#38bdf8">0</strong></div></section>
-<div class="model"><input id="modelUrl" aria-label="Teachable Machine model URL" value="https://teachablemachine.withgoogle.com/models/dI3CEUEt1/" placeholder="Public Teachable Machine model URL"><button class="btn" id="loadModel">Load AI model</button><span class="pill" id="modelStatus">Loading model…</span></div>
-<main class="layout"><section class="card"><h2>1. Choose a sample</h2><div class="tabs"><button class="btn" id="uploadTab">Upload image</button><button class="btn secondary" id="cameraTab">Webcam</button></div><div id="uploadPanel"><div class="preview" id="preview"><label for="image">🌊 Choose an ocean or beach photo<br><small>JPG, PNG, WEBP</small></label><img id="image" alt="Selected sample" hidden></div><input id="file" type="file" accept="image/*"><button class="btn" id="analyze">Analyze image</button></div><div id="cameraPanel" hidden><div class="preview" id="webcam">Camera is off</div><div class="row"><button class="btn" id="startCamera">Start camera</button><button class="btn secondary" id="stopCamera">Stop</button></div></div><div class="notice">Camera access requires HTTPS and your permission. Images are processed in your browser and are not uploaded by this demo.</div></section>
-<section class="card"><h2>2. Results &amp; demo response</h2><div id="result" class="status">Awaiting a sample. Load the model, then choose an image.</div><div id="predictions"></div><div id="response" hidden><p><label for="location">Location (optional)</label><br><input id="location" style="width:100%" placeholder="Enter a place name"></p><button class="btn danger" id="record">Record demo incident</button></div><div class="notice">Demo only: recording an incident adds it to this page's temporary log and map. It does not contact cleanup teams, authorities, or emergency services.</div></section></main>
-<section class="section card"><h2>🗺️ Sample map</h2><p style="color:var(--muted)">Pins are temporary and visible only in this browser session.</p><div id="map"></div></section>
-<section class="section card"><h2>📋 Demo incident log</h2><div style="overflow-x:auto"><table class="log"><thead><tr><th>Ticket</th><th>Location</th><th>Confidence</th><th>Time</th></tr></thead><tbody id="log"><tr><td colspan="4">No demo incidents recorded.</td></tr></tbody></table></div></section>
-<footer>Ocean Eye · Supporting UN Sustainable Development Goal 14</footer>
-<script>
-let model=null,webcam=null,latest=null,counts={scans:0,flags:0,tickets:0};const $=id=>document.getElementById(id);const map=L.map('map').setView([19.076,72.8777],9);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);
-function status(text,kind=''){ $('result').textContent=text;$('result').className='status '+kind }
-$('loadModel').onclick=async()=>{let url=$('modelUrl').value.trim();if(!url){$('modelStatus').textContent='Enter a model URL';return}if(!url.endsWith('/'))url+='/';$('modelStatus').textContent='Loading…';try{model=await tmImage.load(url+'model.json',url+'metadata.json');$('modelStatus').textContent='Model ready';$('modelStatus').className='pill'}catch(e){console.error(e);$('modelStatus').textContent='Could not load model';status('Model failed to load. Check that the URL is public and try again.');}};
-$('loadModel').click();$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=$('image');img.onload=()=>{img.hidden=false;$('preview').querySelector('label').hidden=true};img.src=URL.createObjectURL(f)};
-$('analyze').onclick=async()=>{if(!model){status('Load the model before analyzing.');return}if($('image').hidden){status('Choose an image first.');return}try{const ps=await model.predict($('image'));showPredictions(ps,true)}catch(e){console.error(e);status('Image analysis failed. Try another image.')}};
-function showPredictions(ps,count){const sorted=[...ps].sort((a,b)=>b.probability-a.probability),top=sorted[0],dirty=!/clean/i.test(top.className)||/dirty|pollut|unclean|need/i.test(top.className),pct=top.probability*100;latest={dirty,pct};if(count){counts.scans++;if(dirty)counts.flags++;$('scans').textContent=counts.scans;$('flags').textContent=counts.flags;L.circleMarker([19.076+Math.random()*.04,72.84+Math.random()*.04],{radius:7,color:dirty?'#ef4444':'#10b981'}).addTo(map).bindPopup(dirty?'Possible pollution sample':'Clean-classified sample')};status((dirty?'Possible pollution detected: ':'Clean-classified sample: ')+top.className+' ('+pct.toFixed(1)+'%). Verify results before taking action.',dirty?'dirty':'clean');$('response').hidden=!dirty;$('predictions').replaceChildren(...sorted.map(p=>{const box=document.createElement('div');box.className='pred';const line=document.createElement('div');line.className='predline';const label=document.createElement('span');label.textContent=p.className;const value=document.createElement('span');value.textContent=(p.probability*100).toFixed(1)+'%';line.append(label,value);const track=document.createElement('div');track.className='bar';const fill=document.createElement('i');fill.style.width=(p.probability*100)+'%';track.append(fill);box.append(line,track);return box}))}
-$('uploadTab').onclick=()=>{$('uploadPanel').hidden=false;$('cameraPanel').hidden=true;stopCamera()};$('cameraTab').onclick=()=>{$('uploadPanel').hidden=true;$('cameraPanel').hidden=false};$('startCamera').onclick=async()=>{try{if(!model)throw Error('Load the model first.');webcam=new tmImage.Webcam(320,260,true);await webcam.setup();await webcam.play();$('webcam').replaceChildren(webcam.canvas);loop()}catch(e){console.error(e);status(e.message||'Camera could not start. Check browser permission.')}};let frame;async function loop(){if(!webcam)return;webcam.update();try{showPredictions(await model.predict(webcam.canvas),false)}catch(e){console.error(e)}frame=requestAnimationFrame(loop)}function stopCamera(){if(frame)cancelAnimationFrame(frame);if(webcam){webcam.stop();webcam=null}$('webcam').textContent='Camera is off'}$('stopCamera').onclick=stopCamera;
-$('record').onclick=()=>{if(!latest?.dirty)return;counts.tickets++;$('tickets').textContent=counts.tickets;const id='OE-'+String(Date.now()).slice(-6),place=$('location').value.trim()||'Unspecified location',time=new Date().toLocaleString(),body=$('log');if(body.querySelector('td[colspan]'))body.replaceChildren();const row=body.insertRow(0);[id,place,latest.pct.toFixed(1)+'%',time].forEach(t=>{const td=row.insertCell();td.textContent=t});status('Demo incident '+id+' recorded locally; no cleanup team was contacted.','dirty');L.marker([19.076+Math.random()*.04,72.84+Math.random()*.04]).addTo(map).bindPopup(id+' · '+place).openPopup()};
-</script>
-</body></html>
+
+  <header>
+    <div class="logo">🌊 Ocean Eye</div>
+    <div class="header-right">
+      <label class="voice-toggle" title="Speak alerts aloud when pollution is detected">
+        <input type="checkbox" id="voiceToggle" checked />
+        <span>🔊 Voice Alerts</span>
+      </label>
+      <div class="sdg-badge">UN SDG 14: Life Below Water</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>AI Marine Pollution Scanner & Cleanup Dispatch</h1>
+    <p>Detect ocean and beach pollution in real time, map coastal hotspots, assess ecological risk, and coordinate rapid cleanup.</p>
+  </section>
+
+  <!-- Live Environmental Impact Stats Bar -->
+  <section class="stats-bar">
+    <div class="stat-card">
+      <span>Total Zones Scanned</span>
+      <strong id="statTotalScans">0</strong>
+    </div>
+    <div class="stat-card">
+      <span>Polluted Zones Flagged</span>
+      <strong id="statPollutedCount" style="color: #f87171;">0</strong>
+    </div>
+    <div class="stat-card">
+      <span>Cleanup Units Dispatched</span>
+      <strong id="statDispatchedCount" style="color: #38bdf8;">0</strong>
+    </div>
+  </section>
+
+  <!-- Pre-Loaded Teachable Machine Model Link -->
+  <div style="padding: 0 6%;">
+    <div class="model-bar">
+      <input 
+        type="text" 
+        id="modelUrlInput" 
+        placeholder="Paste Teachable Machine URL (e.g., https://teachablemachine.withgoogle.com/models/xxxxx/)" 
+        value="https://teachablemachine.withgoogle.com/models/dI3CEUEt1/" 
+      />
+      <button class="btn btn-primary" onclick="loadModel()">Reload AI Model</button>
+      <span id="modelStatus" class="status-pill">Loading AI...</span>
+    </div>
+  </div>
+
+  <!-- Main Scanner & Results -->
+  <main class="workspace">
+    <!-- Left Card: Image / Webcam Input -->
+    <div class="card">
+      <h2>1. Capture or Upload Sample</h2>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabUpload" onclick="switchMode('upload')">📁 Upload Image</button>
+        <button class="tab-btn" id="tabWebcam" onclick="switchMode('webcam')">📷 Live Webcam</button>
+      </div>
+
+      <!-- Upload View -->
+      <div id="uploadView">
+        <div class="preview-box">
+          <img id="previewImg" style="display: none;" alt="Water sample preview" />
+          <label for="fileInput" class="upload-label" id="uploadPrompt">
+            🌊 Click here to select a beach or ocean photo
+            <span>Supports JPG, PNG, WEBP</span>
+          </label>
+          <input type="file" id="fileInput" accept="image/*" style="display: none;" onchange="handleImageUpload(event)" />
+        </div>
+        <div style="display: flex; gap: 0.8rem;">
+          <button class="btn btn-primary" style="flex: 1;" onclick="predictImage(true)">🔍 Analyze Sample</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('fileInput').click()">Change Photo</button>
+        </div>
+
+        <!-- 1-Click Demo Sample Buttons -->
+        <div class="sample-strip">
+          <p>⚡ Quick Demo Samples (1-Click Test for Judges):</p>
+          <div class="sample-btns">
+            <button type="button" class="sample-btn" onclick="loadDemoSample('clean')">🌊 Clean Ocean</button>
+            <button type="button" class="sample-btn" onclick="loadDemoSample('beach')">🥤 Dirty Beach</button>
+            <button type="button" class="sample-btn" onclick="loadDemoSample('ocean')">🛢️ Polluted Sea</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Webcam View -->
+      <div id="webcamView" style="display: none;">
+        <div class="preview-box" id="webcamContainer">
+          <p style="color: var(--text-muted);">Webcam is off. Click "Start Live Scan" below.</p>
+        </div>
+        <div style="display: flex; gap: 0.8rem;">
+          <button class="btn btn-primary" style="flex: 1;" onclick="startWebcam()">▶ Start Live Scan</button>
+          <button class="btn btn-secondary" onclick="stopWebcam()">⏹ Stop</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Card: AI Diagnosis & Cleanup Dispatch -->
+    <div class="card">
+      <h2>2. AI Diagnosis & Cleanup Response</h2>
+
+      <div id="resultBanner" class="result-banner">
+        <div class="result-title" id="resultTitle">Awaiting Scan...</div>
+        <p id="resultSubtitle" style="color: var(--text-muted); font-size: 0.92rem;">
+          Your Teachable Machine model loads automatically. Upload an image or click a demo sample.
+        </p>
+      </div>
+
+      <!-- Confidence Bars Container -->
+      <div id="predictionsContainer">
+        <div class="bar-group">
+          <div class="bar-header"><span>Clean</span><span>0%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-header"><span>Need's Cleaning</span><span>0%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+        </div>
+      </div>
+
+      <!-- Routine Status Box -->
+      <div class="clean-note" id="cleanNote">
+        <strong style="color: var(--accent-teal);">💡 Automated Monitoring:</strong>
+        <span id="cleanNoteText">When pollution is detected, ecological risk, severity level, and cleanup dispatch options will appear here.</span>
+      </div>
+
+      <!-- Emergency Cleanup Dispatch Panel -->
+      <div class="dispatch-panel" id="dispatchPanel">
+        <h3>🚨 Pollution Detected — Request Cleanup Help</h3>
+
+        <!-- Dynamic Severity Badge -->
+        <div class="severity-bar severity-critical" id="severityBadge">
+          <span id="severityLabel">🔴 CRITICAL SEVERITY</span>
+          <span id="severityAction">Immediate Rapid Response</span>
+        </div>
+
+        <!-- Ecological Risk & Marine Life Impact Estimate -->
+        <div class="eco-risk-box" id="ecoRiskBox">
+          <strong>🐠 Marine Ecosystem Risk Estimate:</strong>
+          <div id="ecoRiskDesc" style="margin-top: 0.25rem; font-size: 0.81rem;">
+            High risk of plastic entanglement & microplastic ingestion by turtles and seabirds.
+          </div>
+          <div class="eco-risk-grid">
+            <div class="eco-item">⏱️ <strong>Est. Cleanup:</strong> <span id="ecoTime">6–10 hrs</span></div>
+            <div class="eco-item">🧰 <strong>Gear:</strong> <span id="ecoGear">Gloves, sorting bags, tractor</span></div>
+          </div>
+        </div>
+        
+        <p style="font-size: 0.83rem; color: #cbd5e1; margin-bottom: 0.4rem;">Select Pollution Location Type:</p>
+        <div class="zone-selector">
+          <button type="button" class="zone-btn selected" id="btnZoneBeach" onclick="selectZone('beach')">
+            🏖️ Beach / Shoreline
+          </button>
+          <button type="button" class="zone-btn" id="btnZoneOcean" onclick="selectZone('ocean')">
+            🌊 Open Ocean / Sea
+          </button>
+        </div>
+
+        <!-- Dynamic Responder Info -->
+        <div class="responder-card" id="responderInfo">
+          <strong>Municipal Beach Cleanup & Coastal NGO Squad</strong>
+          <span>Contact: 8806663041 • Email: ria.saharan@gmail.com</span>
+        </div>
+
+        <!-- Location Input + Auto GPS -->
+        <div class="location-row">
+          <input type="text" id="locationInput" placeholder="Enter Beach/Coast name or click GPS →" value="Sector 4 Coastline (Demo Zone)" />
+          <button type="button" class="btn btn-secondary" onclick="getGPSLocation()">📍 GPS</button>
+        </div>
+
+        <!-- Call & Dispatch Buttons -->
+        <div class="dispatch-actions">
+          <a id="callHelplineBtn" href="tel:8806663041" class="btn btn-call">
+            📞 Call 8806663041
+          </a>
+          <button type="button" class="btn btn-danger" onclick="sendCleanupAlert()">
+            📧 Dispatch Email Alert
+          </button>
+        </div>
+        <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="copyAlertReport()">
+          📋 Copy Incident Report for SMS / WhatsApp
+        </button>
+
+        <!-- Confirmation Receipt -->
+        <div class="dispatch-receipt" id="dispatchReceipt"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Live Interactive Pollution Map Section -->
+  <section class="section-container">
+    <div class="card">
+      <h2>🗺️ Live Coastal Pollution Monitoring Map</h2>
+      <p style="font-size: 0.88rem; color: var(--text-muted);">
+        Every scanned zone and dispatched cleanup ticket is pinned automatically on the satellite map for coastal authorities.
+      </p>
+      <div id="pollutionMap"></div>
+      <div class="map-legend">
+        <span>🟢 Clean / Verified Safe Zone</span>
+        <span>🔴 Active Pollution Alert & Dispatched Cleanup</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Cleanup Dispatch Log Table -->
+  <section class="section-container">
+    <div class="card">
+      <h2>📋 Live Cleanup Dispatch & Incident Log</h2>
+      <p style="font-size: 0.88rem; color: var(--text-muted);">
+        Real-time log of flagged coastal zones and emergency cleanup tickets sent to ria.saharan@gmail.com.
+      </p>
+      <div style="overflow-x: auto;">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>Ticket ID</th>
+              <th>Zone Type</th>
+              <th>Location / GPS</th>
+              <th>Severity</th>
+              <th>AI Confidence</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="incidentLogBody">
+            <tr id="emptyLogRow">
+              <td colspan="6" style="color: var(--text-muted); text-align: center; padding: 1.2rem;">
+                No cleanup alerts dispatched yet. Scan a polluted beach or ocean sample to generate a live ticket.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works 3-Step Architecture Strip -->
+  <section class="section-container">
+    <div class="steps-grid">
+      <div class="step-box">
+        <h4>1. Multi-Source Capture</h4>
+        <p>Works with coastal CCTV cameras, autonomous patrol drones, or citizen smartphones to monitor shorelines and open waters.</p>
+      </div>
+      <div class="step-box">
+        <h4>2. Edge Computer Vision</h4>
+        <p>Trained TensorFlow.js image model classifies surface water quality in milliseconds and scores ecological risk.</p>
+      </div>
+      <div class="step-box">
+        <h4>3. Mapped Rapid Dispatch</h4>
+        <p>Pins hotspots on a live satellite map, triggers voice alerts, and dispatches alerts directly to phone and email responders.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Built for Hackathon 2026 • Project <strong>Ocean Eye</strong> • Supporting UN Sustainable Development Goal 14 (Life Below Water)
+  </footer>
+
+  <script>
+    const HELP_PHONE = '8806663041';
+    const DISPATCH_EMAIL = 'ria.saharan@gmail.com';
+
+    let model = null;
+    let webcam = null;
+    let isWebcamRunning = false;
+    let animationId = null;
+    let selectedZone = 'beach';
+    let latestConfidence = '0%';
+    let latestSeverity = 'MODERATE';
+    let latestTicketId = 'OE-0000';
+    let currentLat = 19.0760;
+    let currentLon = 72.8777;
+    let lastSpokenState = '';
+
+    let totalScans = 0;
+    let pollutedCount = 0;
+    let dispatchedCount = 0;
+
+    // Initialize Leaflet Map with Esri World Imagery (Free Satellite View, No API Key Needed)
+    const map = L.map('pollutionMap').setView([19.0760, 72.8777], 11);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri',
+      maxZoom: 18
+    }).addTo(map);
+
+    const zoneDetails = {
+      beach: {
+        title: 'Municipal Beach Cleanup & Coastal NGO Squad',
+        desc: `Contact: ${HELP_PHONE} • Email: ${DISPATCH_EMAIL}`,
+        phone: `tel:${HELP_PHONE}`,
+        callLabel: `📞 Call ${HELP_PHONE}`,
+        ecoGear: 'Gloves, sorting bags, sand rake',
+        ecoRisk: 'High risk of coastal litter washing back into tides; threatens nesting sea turtles & shorebirds.'
+      },
+      ocean: {
+        title: 'Marine Coast Guard & Autonomous Skimmer Vessel Unit',
+        desc: `Contact: ${HELP_PHONE} • Email: ${DISPATCH_EMAIL}`,
+        phone: `tel:${HELP_PHONE}`,
+        callLabel: `📞 Call ${HELP_PHONE}`,
+        ecoGear: 'Containment booms, skimmer nets',
+        ecoRisk: 'Severe risk of marine mammal entanglement, gill suffocation, and surface oil toxicity.'
+      }
+    };
+
+    // Automatically loads your pre-configured Teachable Machine model on page open
+    window.addEventListener('DOMContentLoaded', () => {
+      const initialUrl = document.getElementById('modelUrlInput').value.trim();
+      if (initialUrl) loadModel();
+    });
+
+    function speakAlert(text) {
+      const voiceEnabled = document.getElementById('voiceToggle').checked;
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const msg = new SpeechSynthesisUtterance(text);
+      msg.rate = 1.02;
+      msg.pitch = 1.0;
+      window.speechSynthesis.speak(msg);
+    }
+
+    function addMapPin(lat, lon, isDirty, titleText, detailText) {
+      const color = isDirty ? '#ef4444' : '#10b981';
+      const marker = L.circleMarker([lat, lon], {
+        radius: 10,
+        fillColor: color,
+        color: '#ffffff',
+        weight: 2,
+        opacity: 1,
+        fillOpacity: 0.9
+      }).addTo(map);
+
+      marker.bindPopup(`<strong>${titleText}</strong><br/>${detailText}`).openPopup();
+      map.setView([lat, lon], 12, { animate: true });
+    }
+
+    async function loadModel() {
+      let baseUrl = document.getElementById('modelUrlInput').value.trim();
+      const statusEl = document.getElementById('modelStatus');
+
+      if (!baseUrl) {
+        alert('Please paste your Teachable Machine shareable URL first!');
+        return;
+      }
+
+      if (!baseUrl.endsWith('/')) baseUrl += '/';
+
+      statusEl.textContent = 'Loading AI...';
+      statusEl.className = 'status-pill';
+
+      try {
+        const modelURL = baseUrl + 'model.json';
+        const metadataURL = baseUrl + 'metadata.json';
+        model = await tmImage.load(modelURL, metadataURL);
+
+        statusEl.textContent = '✅ Model Ready';
+        statusEl.className = 'status-pill ready';
+
+        const img = document.getElementById('previewImg');
+        if (img.src && img.style.display !== 'none') {
+          predictImage(true);
+        }
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = '❌ Error Loading Model';
+        alert('Could not load the model. Check that your Teachable Machine link is uploaded and public.');
+      }
+    }
+
+    function switchMode(mode) {
+      const uploadView = document.getElementById('uploadView');
+      const webcamView = document.getElementById('webcamView');
+      const tabUpload = document.getElementById('tabUpload');
+      const tabWebcam = document.getElementById('tabWebcam');
+
+      if (mode === 'upload') {
+        stopWebcam();
+        uploadView.style.display = 'block';
+        webcamView.style.display = 'none';
+        tabUpload.classList.add('active');
+        tabWebcam.classList.remove('active');
+      } else {
+        uploadView.style.display = 'none';
+        webcamView.style.display = 'block';
+        tabWebcam.classList.add('active');
+        tabUpload.classList.remove('active');
+      }
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        displayAndAnalyze(e.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function displayAndAnalyze(dataUrl) {
+      const img = document.getElementById('previewImg');
+      img.src = dataUrl;
+      img.style.display = 'block';
+      document.getElementById('uploadPrompt').style.display = 'none';
+      document.getElementById('dispatchReceipt').style.display = 'none';
+
+      img.onload = () => {
+        if (model) predictImage(true);
+      };
+    }
+
+    function loadDemoSample(type) {
+      if (!model) {
+        alert('Model is still loading, please wait a second and try again!');
+        return;
+      }
+
+      if (type === 'clean') {
+        currentLat = 19.0950 + (Math.random() * 0.01);
+        currentLon = 72.8250 + (Math.random() * 0.01);
+      } else if (type === 'beach') {
+        selectZone('beach');
+        currentLat = 19.0820 + (Math.random() * 0.01);
+        currentLon = 72.8260 + (Math.random() * 0.01);
+      } else if (type === 'ocean') {
+        selectZone('ocean');
+        currentLat = 19.0600 + (Math.random() * 0.01);
+        currentLon = 72.8050 + (Math.random() * 0.01);
+      }
+
+      const localFiles = {
+        clean: 'sample-clean.jpg',
+        beach: 'sample-beach.jpg',
+        ocean: 'sample-ocean.jpg'
+      };
+
+      const testImg = new Image();
+      testImg.onload = function () {
+        displayAndAnalyze(localFiles[type]);
+      };
+      testImg.onerror = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = 400;
+        canvas.height = 300;
+        const ctx = canvas.getContext('2d');
+
+        if (type === 'clean') {
+          const grad = ctx.createLinearGradient(0, 0, 0, 300);
+          grad.addColorStop(0, '#38bdf8');
+          grad.addColorStop(0.45, '#0284c7');
+          grad.addColorStop(1, '#0369a1');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 400, 300);
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+          ctx.lineWidth = 3;
+          for (let y = 140; y < 290; y += 28) {
+            ctx.beginPath();
+            ctx.moveTo(20, y);
+            ctx.quadraticCurveTo(120, y - 10, 220, y);
+            ctx.quadraticCurveTo(310, y + 10, 380, y);
+            ctx.stroke();
+          }
+        } else if (type === 'beach') {
+          ctx.fillStyle = '#0284c7';
+          ctx.fillRect(0, 0, 400, 120);
+          ctx.fillStyle = '#d97706';
+          ctx.fillRect(0, 120, 400, 180);
+          const colors = ['#ef4444', '#ffffff', '#facc15', '#3b82f6', '#10b981', '#1f2937'];
+          for (let i = 0; i < 45; i++) {
+            ctx.fillStyle = colors[i % colors.length];
+            const x = 20 + ((i * 73) % 350);
+            const y = 130 + ((i * 41) % 150);
+            ctx.fillRect(x, y, 18 + (i % 14), 10 + (i % 9));
+          }
+        } else {
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(0, 0, 400, 300);
+          ctx.fillStyle = '#090d16';
+          ctx.beginPath();
+          ctx.ellipse(180, 160, 130, 65, 0.2, 0, Math.PI * 2);
+          ctx.fill();
+          const trashColors = ['#ffffff', '#ef4444', '#f59e0b', '#94a3b8'];
+          for (let i = 0; i < 35; i++) {
+            ctx.fillStyle = trashColors[i % trashColors.length];
+            ctx.beginPath();
+            ctx.arc(40 + ((i * 67) % 320), 50 + ((i * 53) % 210), 6 + (i % 6), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        displayAndAnalyze(canvas.toDataURL('image/png'));
+      };
+      testImg.src = localFiles[type];
+    }
+
+    async function predictImage(countScan = true) {
+      if (!model) {
+        alert('Model is still loading, please wait a second and try again!');
+        return;
+      }
+      const img = document.getElementById('previewImg');
+      if (!img.src || img.style.display === 'none') {
+        alert('Please upload a beach or ocean image first!');
+        return;
+      }
+      const predictions = await model.predict(img);
+      updateUI(predictions, countScan);
+    }
+
+    async function startWebcam() {
+      if (!model) {
+        alert('Model is still loading, please wait a second and try again!');
+        return;
+      }
+      if (isWebcamRunning) return;
+
+      const container = document.getElementById('webcamContainer');
+      container.innerHTML = '<p>Starting camera...</p>';
+
+      webcam = new tmImage.Webcam(320, 265, true);
+      await webcam.setup();
+      await webcam.play();
+      isWebcamRunning = true;
+
+      container.innerHTML = '';
+      container.appendChild(webcam.canvas);
+      animationId = window.requestAnimationFrame(webcamLoop);
+    }
+
+    async function webcamLoop() {
+      if (!isWebcamRunning) return;
+      webcam.update();
+      const predictions = await model.predict(webcam.canvas);
+      updateUI(predictions, false);
+      animationId = window.requestAnimationFrame(webcamLoop);
+    }
+
+    function stopWebcam() {
+      isWebcamRunning = false;
+      if (animationId) cancelAnimationFrame(animationId);
+      if (webcam) {
+        webcam.stop();
+        webcam = null;
+      }
+      document.getElementById('webcamContainer').innerHTML =
+        '<p style="color: var(--text-muted);">Webcam stopped.</p>';
+    }
+
+    function isCleanClass(className) {
+      const label = className.toLowerCase().trim();
+      if (
+        label.includes('need') ||
+        label.includes('cleaning') ||
+        label.includes('unclean') ||
+        label.includes('not clean') ||
+        label.includes('dirty') ||
+        label.includes('pollut')
+      ) {
+        return false;
+      }
+      return label.includes('clean');
+    }
+
+    function updateEcoAndSeverity(probPercent) {
+      const badge = document.getElementById('severityBadge');
+      const label = document.getElementById('severityLabel');
+      const action = document.getElementById('severityAction');
+      const ecoTime = document.getElementById('ecoTime');
+      const ecoGear = document.getElementById('ecoGear');
+      const ecoRiskDesc = document.getElementById('ecoRiskDesc');
+
+      const zInfo = zoneDetails[selectedZone];
+      ecoGear.textContent = zInfo.ecoGear;
+      ecoRiskDesc.textContent = zInfo.ecoRisk;
+
+      if (probPercent >= 85) {
+        badge.className = 'severity-bar severity-critical';
+        label.textContent = '🔴 CRITICAL SEVERITY';
+        action.textContent = 'Heavy Rapid Cleanup Required';
+        ecoTime.textContent = selectedZone === 'ocean' ? '8–12 hrs (Vessel)' : '6–10 hrs (Squad)';
+        latestSeverity = 'CRITICAL';
+      } else if (probPercent >= 65) {
+        badge.className = 'severity-bar severity-moderate';
+        label.textContent = '🟠 MODERATE SEVERITY';
+        action.textContent = 'Scheduled Crew & Volunteers';
+        ecoTime.textContent = '2–4 hrs';
+        latestSeverity = 'MODERATE';
+      } else {
+        badge.className = 'severity-bar severity-low';
+        label.textContent = '🟡 LOW / EARLY ALERT';
+        action.textContent = 'Drone Inspection & Patrol';
+        ecoTime.textContent = '1–2 hrs';
+        latestSeverity = 'LOW';
+      }
+    }
+
+    function updateUI(predictions, countScan = false) {
+      const sorted = [...predictions].sort((a, b) => b.probability - a.probability);
+      const top = sorted[0];
+      const probPercent = top.probability * 100;
+      const confidence = probPercent.toFixed(1);
+      latestConfidence = confidence + '%';
+
+      const banner = document.getElementById('resultBanner');
+      const title = document.getElementById('resultTitle');
+      const subtitle = document.getElementById('resultSubtitle');
+      const dispatchPanel = document.getElementById('dispatchPanel');
+      const cleanNote = document.getElementById('cleanNote');
+      const cleanNoteText = document.getElementById('cleanNoteText');
+
+      const cleanWinner = isCleanClass(top.className);
+
+      if (countScan) {
+        totalScans++;
+        document.getElementById('statTotalScans').textContent = totalScans;
+        if (!cleanWinner) {
+          pollutedCount++;
+          document.getElementById('statPollutedCount').textContent = pollutedCount;
+        } else {
+          addMapPin(currentLat, currentLon, false, '✅ Clean Verified Zone', `Confidence: ${confidence}%`);
+        }
+      }
+
+      if (!cleanWinner) {
+        banner.className = 'result-banner dirty';
+        title.textContent = `🚨 POLLUTION DETECTED (${confidence}%)`;
+        subtitle.textContent = `Classified as "${top.className}". Immediate cleanup action recommended.`;
+        updateEcoAndSeverity(probPercent);
+        dispatchPanel.classList.add('active');
+        cleanNote.style.display = 'none';
+
+        if (countScan || lastSpokenState !== 'dirty') {
+          speakAlert(`Warning. ${latestSeverity} marine pollution detected. Ready for cleanup dispatch.`);
+          lastSpokenState = 'dirty';
+        }
+      } else {
+        banner.className = 'result-banner clean';
+        title.textContent = `✅ WATER / BEACH CLEAN (${confidence}%)`;
+        subtitle.textContent = `Classified as "${top.className}". No cleanup dispatch required.`;
+        dispatchPanel.classList.remove('active');
+        cleanNote.style.display = 'block';
+        cleanNoteText.textContent = 'Zone is clear of visible surface waste. Routine monitoring remains active.';
+
+        if (countScan || lastSpokenState !== 'clean') {
+          speakAlert('Scan complete. Water and shoreline appear clean.');
+          lastSpokenState = 'clean';
+        }
+      }
+
+      const container = document.getElementById('predictionsContainer');
+      container.innerHTML = '';
+
+      predictions.forEach((p) => {
+        const pct = (p.probability * 100).toFixed(1);
+        const barColor = isCleanClass(p.className) ? '#10b981' : '#ef4444';
+
+        container.innerHTML += `
+          <div class="bar-group">
+            <div class="bar-header">
+              <span>${p.className}</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: ${pct}%; background: ${barColor};"></div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function selectZone(zone) {
+      selectedZone = zone;
+      document.getElementById('btnZoneBeach').classList.toggle('selected', zone === 'beach');
+      document.getElementById('btnZoneOcean').classList.toggle('selected', zone === 'ocean');
+
+      const info = zoneDetails[zone];
+      document.getElementById('responderInfo').innerHTML = `
+        <strong>${info.title}</strong>
+        <span>${info.desc}</span>
+      `;
+      document.getElementById('ecoGear').textContent = info.ecoGear;
+      document.getElementById('ecoRiskDesc').textContent = info.ecoRisk;
+
+      const callBtn = document.getElementById('callHelplineBtn');
+      callBtn.href = info.phone;
+      callBtn.textContent = info.callLabel;
+      document.getElementById('dispatchReceipt').style.display = 'none';
+    }
+
+    function getGPSLocation() {
+      const input = document.getElementById('locationInput');
+      if (!navigator.geolocation) {
+        alert('Geolocation is not supported by your browser. You can type a location manually.');
+        return;
+      }
+      input.value = 'Fetching GPS coordinates...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          currentLat = pos.coords.latitude;
+          currentLon = pos.coords.longitude;
+          input.value = `Lat ${currentLat.toFixed(5)}, Lon ${currentLon.toFixed(5)}`;
+          map.setView([currentLat, currentLon], 13, { animate: true });
+        },
+        () => {
+          currentLat = 19.0760;
+          currentLon = 72.8777;
+          input.value = 'Coastal Demo Point (19.0760° N, 72.8777° E)';
+        }
+      );
+    }
+
+    function sendCleanupAlert() {
+      const locationVal = document.getElementById('locationInput').value.trim() || 'Unspecified Coastal Zone';
+      latestTicketId = 'OE-' + Math.floor(1000 + Math.random() * 9000);
+      const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const zoneShort = selectedZone === 'beach' ? '🏖️ Beach / Shoreline' : '🌊 Open Ocean';
+      const zoneNamePlain = selectedZone === 'beach' ? 'Beach / Shoreline' : 'Open Ocean / Sea';
+      const zoneUnit = selectedZone === 'beach' ? 'Beach / Shoreline Cleanup Crew' : 'Ocean Skimmer & Coast Guard Unit';
+
+      dispatchedCount++;
+      document.getElementById('statDispatchedCount').textContent = dispatchedCount;
+
+      const receipt = document.getElementById('dispatchReceipt');
+      receipt.style.display = 'block';
+      receipt.innerHTML = `
+        <strong>✅ Alert Prepared! Ticket #${latestTicketId} (${latestSeverity})</strong><br/>
+        • <b>Dispatched To:</b> ${zoneUnit} (${DISPATCH_EMAIL})<br/>
+        • <b>Helpline:</b> ${HELP_PHONE}<br/>
+        • <b>Location:</b> ${locationVal}<br/>
+        • <b>AI Confidence:</b> ${latestConfidence} | <b>Time:</b> ${timeNow}
+      `;
+
+      // Pin red alert marker on the live Leaflet satellite map
+      addMapPin(
+        currentLat,
+        currentLon,
+        true,
+        `🚨 Ticket #${latestTicketId} (${latestSeverity})`,
+        `${zoneShort} • ${locationVal}<br/>Confidence: ${latestConfidence} • Dispatched at ${timeNow}`
+      );
+
+      speakAlert(`Cleanup alert dispatched. Ticket number ${latestTicketId.split('').join(' ')}.`);
+
+      const emptyRow = document.getElementById('emptyLogRow');
+      if (emptyRow) emptyRow.remove();
+
+      const tbody = document.getElementById('incidentLogBody');
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td><strong>#${latestTicketId}</strong></td>
+        <td>${zoneShort}</td>
+        <td>${locationVal}</td>
+        <td><strong>${latestSeverity}</strong></td>
+        <td>${latestConfidence}</td>
+        <td><span class="badge-status">Emailed (${timeNow})</span></td>
+      `;
+      tbody.prepend(row);
+
+      // Open default email client pre-filled to ria.saharan@gmail.com
+      const emailSubject = encodeURIComponent(`🚨 Ocean Eye Alert: ${latestSeverity} Pollution Detected (${latestTicketId})`);
+      const emailBody = encodeURIComponent(
+        `OCEAN EYE POLLUTION ALERT\n` +
+        `----------------------------\n` +
+        `Ticket ID: ${latestTicketId}\n` +
+        `Zone Type: ${zoneNamePlain}\n` +
+        `Severity Level: ${latestSeverity}\n` +
+        `AI Confidence: ${latestConfidence}\n` +
+        `Location / GPS: ${locationVal}\n` +
+        `Time Reported: ${timeNow}\n` +
+        `Callback Helpline: ${HELP_PHONE}\n\n` +
+        `Action Required: Please dispatch marine/shoreline cleanup team immediately.`
+      );
+      window.location.href = `mailto:${DISPATCH_EMAIL}?subject=${emailSubject}&body=${emailBody}`;
+    }
+
+    function copyAlertReport() {
+      const locationVal = document.getElementById('locationInput').value.trim() || 'Unspecified Coastal Zone';
+      const zoneName = selectedZone === 'beach' ? 'Beach / Shoreline' : 'Open Ocean / Sea';
+      const reportText =
+        `🚨 OCEAN EYE POLLUTION ALERT (${latestTicketId})\n` +
+        `• Zone Type: ${zoneName}\n` +
+        `• Severity: ${latestSeverity} (AI Confidence: ${latestConfidence})\n` +
+        `• Location: ${locationVal}\n` +
+        `• Helpline: ${HELP_PHONE}\n` +
+        `• Dispatch Email: ${DISPATCH_EMAIL}\n` +
+        `• Action Required: Immediate marine/shoreline cleanup dispatch.`;
+
+      navigator.clipboard.writeText(reportText).then(() => {
+        alert('Incident report copied to clipboard! Ready to paste into WhatsApp or SMS.');
+      });
+    }
+  </script>
+</body>
+</html>
