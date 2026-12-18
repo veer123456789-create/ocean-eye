@@ -262,22 +262,25 @@ export function initReports() {
   get("observation").addEventListener("input", clearDraft);
   get("zone").addEventListener("change", clearDraft);
   let suggestionHint = "You can write your own observation.";
-  configuration()
-    .then((config) => {
-      const live = config.mode === "live";
-      get("suggest").textContent = live ? "Suggest with AI" : "Suggest wording";
-      suggestionHint = live
-        ? "Suggest with AI sends the 224-pixel photo crop to OpenRouter. Review the wording before submitting."
-        : "Local demo template. Edit it to match what you saw.";
-      get("suggestHint").textContent = suggestionHint;
-      get("triageHint").textContent = live
-        ? "On submission, the agent reviews your description and litter status through OpenRouter."
-        : "Local demo rules review the litter status you choose.";
-    })
-    .catch(() => {
-      get("suggestHint").textContent =
-        "Write your observation below. AI setup unavailable.";
-    });
+  const showAiMode = () =>
+    configuration()
+      .then((config) => {
+        const live = config.mode === "live";
+        get("suggest").textContent = live ? "Suggest with AI" : "Suggest wording";
+        suggestionHint = live
+          ? "Suggest with AI sends the 224-pixel photo crop to OpenRouter. Review the wording before submitting."
+          : "Local demo template. Edit it to match what you saw. Add an OpenRouter key on Configuration to use AI.";
+        get("suggestHint").textContent = suggestionHint;
+        get("triageHint").textContent = live
+          ? "On submission, the agent reviews your description and litter status through OpenRouter."
+          : "Local demo rules review the litter status you choose.";
+      })
+      .catch(() => {
+        get("suggestHint").textContent =
+          "Write your observation below. AI setup unavailable.";
+      });
+  showAiMode();
+  window.addEventListener("ai-settings", showAiMode);
   get("suggest").addEventListener("click", async () => {
     const source = current,
       before = get("observation").value;

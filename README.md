@@ -12,7 +12,7 @@ python3 serve.py
 
 Open [Ocean Eye on port 8010](http://127.0.0.1:8010/). Python 3 and a modern browser are sufficient. Stop the server with Ctrl+C. Both model exports and the browser libraries ship with the app. Contributor tries the [student’s published litter model](https://teachablemachine.withgoogle.com/models/dI3CEUEt1/) first. If a model download fails or times out after 15 seconds, the scanner uses the bundled copy and shows which model switched. To rehearse offline, disconnect from the internet, keep the local Python server running, open Contributor and scan **Beach litter**. Classification and volunteer retraining work locally. Live OpenRouter requests and satellite tiles need internet access.
 
-**Home → Model sources** shows both prefilled model folders. For the standard demo, open Contributor directly. To change a source, enter a Teachable Machine image export folder URL and choose **Use these models**. The host must serve `model.json`, `metadata.json` and the weight files listed in the model, and permit browser requests from your site. The app checks the labels and image size. Overrides apply to this browser. **Restore defaults → Use these models** switches back. Saved litter feedback is associated with the source URL and its export timestamp.
+**Configuration → Model sources** shows both prefilled model folders. For the standard demo, open Contributor directly. To change a source, enter a Teachable Machine image export folder URL and choose **Use these models**. The host must serve `model.json`, `metadata.json` and the weight files listed in the model, and permit browser requests from your site. The app checks the labels and image size. Overrides apply to this browser. **Restore defaults → Use these models** switches back. Saved litter feedback is associated with the source URL and its export timestamp.
 
 ## A two-minute Alibag demo
 
@@ -26,7 +26,9 @@ Open [Ocean Eye on port 8010](http://127.0.0.1:8010/). Python 3 and a modern bro
 
 ## Connect your OpenRouter key
 
-In a terminal opened in this project folder, run:
+On any copy of the site, including GitHub Pages, open **Configuration**, paste an OpenRouter key and choose **Save key**. The key is stored in that browser’s local storage and sent directly from the browser to OpenRouter. Each visitor uses their own key. Never commit a key to the repository. Use a key with a low credit limit and remove it on shared devices. A key from a running live server takes priority over a browser key.
+
+To keep the key out of the browser for local presentations, open a terminal opened in this project folder, run:
 
 ```sh
 python3 serve.py --live --port 8011
@@ -34,7 +36,7 @@ python3 serve.py --live --port 8011
 
 Paste the key at the hidden terminal prompt and press Enter. Open [live Ocean Eye](http://127.0.0.1:8011/), choose **Contributor**, and look for **Suggest with AI** on the report step. The key stays in this running Python process and disappears when you stop it with Ctrl+C. If you already set `OPENROUTER_API_KEY` or `OPENROUTER_KEY`, the server uses that variable. Keep the key private and outside GitHub.
 
-Port 8011 lets the live server run alongside the keyless demo on 8010. Each port has its own receipts and model feedback. To keep using records from 8010, stop the server on that port and run `python3 serve.py --live` there. GitHub Pages serves the keyless version. The optional server uses `openai/gpt-4o-mini` by default. You can set `OPENROUTER_MODEL` to another vision-capable chat model that supports JSON output.
+Port 8011 lets the live server run alongside the keyless demo on 8010. Each port has its own receipts and model feedback. To keep using records from 8010, stop the server on that port and run `python3 serve.py --live` there. GitHub Pages serves the keyless version until a visitor saves a key on Configuration. The optional server uses `openai/gpt-4o-mini` by default. You can set `OPENROUTER_MODEL` to another vision-capable chat model that supports JSON output.
 
 **Suggest with AI** sends the displayed 224-pixel crop on click. The volunteer edits the result. Submitting sends the description, remaining-litter selection, location availability and any clarification to the review service. Keep the key in the server environment. The app stores its report evidence in the browser. [OpenRouter chat API](https://openrouter.ai/docs/api/reference/overview)
 
@@ -42,7 +44,7 @@ An API error sends the saved incident to **Needs review**. The coordinator can a
 
 ## Publish on GitHub Pages
 
-Copy the contents of this folder, including `.nojekyll`, `models`, `assets`, `js`, `css`, `vendor` and `runtime-config.json`, into the student’s Pages publishing folder. Commit from the student’s account. Relative paths support repository subpaths. The static configuration selects the keyless demo. Live AI uses the included loopback Python server for local presentations. A public live-AI deployment requires a separately hosted, access-controlled backend. Demo team assignment records a decision in IndexedDB. It does not notify a real team or sync accounts across devices.
+Copy the contents of this folder, including `.nojekyll`, `models`, `assets`, `js`, `css`, `vendor` and `runtime-config.json`, into the student’s Pages publishing folder. Commit from the student’s account. Relative paths support repository subpaths. The static configuration selects the keyless demo. Visitors can turn on live AI with their own key on **Configuration**. Sharing one key with every visitor requires a separately hosted, access-controlled backend. Demo team assignment records a decision in IndexedDB. It does not notify a real team or sync accounts across devices.
 
 ## Explain it to a classmate
 

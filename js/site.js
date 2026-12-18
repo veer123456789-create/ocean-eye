@@ -1,7 +1,8 @@
+import { initAiSettings } from "./ai-settings.js";
 import { initModelSettings } from "./model-sources.js";
 import { initSteps } from "./contributor.js";
 import { initBoard, refreshBoard } from "./workspace.js";
-const pages = ["home", "contributor", "coordinator"];
+const pages = ["home", "contributor", "coordinator", "configuration"];
 let scanner;
 async function route() {
   const slug = location.hash.slice(1);
@@ -19,10 +20,12 @@ async function route() {
     await scanner;
     window.dispatchEvent(new Event("resize"));
   } else window.dispatchEvent(new Event("leave-scanner"));
-  if (active !== "home") await refreshBoard();
+  if (active === "contributor" || active === "coordinator")
+    await refreshBoard();
 }
 document.getElementById("howLink").onclick = () =>
   document.getElementById("guide").focus();
+initAiSettings();
 initModelSettings();
 initSteps();
 document.getElementById("skip").onclick = (event) => {

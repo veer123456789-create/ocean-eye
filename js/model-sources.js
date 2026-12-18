@@ -1,4 +1,4 @@
-// These two defaults travel with the student's site. Edits on Home apply to this browser.
+// These two defaults travel with the student's site. Edits on Configuration apply to this browser.
 export const defaultSources = {
   shoreline: new URL("../models/shoreline/", import.meta.url).href,
   litter: "https://teachablemachine.withgoogle.com/models/dI3CEUEt1/",

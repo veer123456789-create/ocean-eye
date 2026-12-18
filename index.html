@@ -21,7 +21,8 @@
         >
         <nav aria-label="Main navigation">
           <a href="#home">Home</a><a href="#contributor">Contributor</a
-          ><a href="#coordinator">Coordinator</a>
+          ><a href="#coordinator">Coordinator</a
+          ><a href="#configuration">Configuration</a>
         </nav>
       </div>
     </header>
@@ -88,39 +89,6 @@
               </p>
             </article>
           </div>
-          <details class="fold models-fold" id="modelSources">
-            <summary>Model sources</summary>
-            <form id="modelSettings">
-              <p>
-                The shoreline check starts with the bundled model. The litter
-                check tries the student’s published model first. A bundled copy
-                takes over if the download fails.
-              </p>
-              <label for="shorelineSource">Shoreline model folder</label>
-              <input
-                id="shorelineSource"
-                name="shoreline"
-                type="url"
-                required
-                spellcheck="false"
-              />
-              <label for="litterSource">Litter model folder</label>
-              <input
-                id="litterSource"
-                name="litter"
-                type="url"
-                required
-                spellcheck="false"
-              />
-              <div class="actions">
-                <button type="submit" class="primary">Use these models</button
-                ><button type="button" id="defaultModels">
-                  Restore defaults
-                </button>
-              </div>
-              <p role="status" id="modelSettingsStatus"></p>
-            </form>
-          </details>
         </section>
       </section>
       <div class="page wrap workpage" id="contributor" hidden>
@@ -455,6 +423,77 @@
           </aside>
           <div class="case-panel" id="caseDetail"></div>
         </div>
+      </section>
+      <section class="page wrap workpage" id="configuration" hidden>
+        <div class="route-intro">
+          <p class="kicker">Configuration</p>
+          <h1>App settings<span>.</span></h1>
+          <p>
+            Connect AI suggestions and choose the models used by the photo
+            analyser. Settings apply to this browser only.
+          </p>
+        </div>
+        <form class="card settings" id="aiSettings">
+          <div class="panel-heading">
+            <h2>AI suggestions</h2>
+            <span id="aiState">Demo rules</span>
+          </div>
+          <p>
+            Paste an
+            <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener"
+              >OpenRouter API key ↗</a
+            >
+            to turn on Suggest with AI and AI incident review. The key is saved
+            only in this browser and is sent directly to OpenRouter. Use a key
+            with a low credit limit, and remove it on shared devices.
+          </p>
+          <label for="openrouterKey">OpenRouter API key</label>
+          <input
+            id="openrouterKey"
+            name="key"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="sk-or-…"
+          />
+          <div class="actions">
+            <button type="submit" class="primary">Save key</button
+            ><button type="button" id="removeKey">Remove key</button>
+          </div>
+          <p role="status" id="aiSettingsStatus"></p>
+        </form>
+        <form class="card settings" id="modelSettings">
+          <div class="panel-heading">
+            <h2>Model sources</h2>
+          </div>
+          <p>
+            Paste a Teachable Machine model link to use another litter model.
+            The shoreline check starts with the bundled model. The litter check
+            tries the student’s published model first. A bundled copy takes over
+            if the download fails.
+          </p>
+          <label for="litterSource">Litter model URL</label>
+          <input
+            id="litterSource"
+            name="litter"
+            type="url"
+            required
+            spellcheck="false"
+          />
+          <label for="shorelineSource">Shoreline model URL</label>
+          <input
+            id="shorelineSource"
+            name="shoreline"
+            type="url"
+            required
+            spellcheck="false"
+          />
+          <div class="actions">
+            <button type="submit" class="primary">Use these models</button
+            ><button type="button" id="defaultModels">Restore defaults</button>
+          </div>
+          <p role="status" id="modelSettingsStatus"></p>
+        </form>
       </section>
     </main>
     <footer class="wrap">

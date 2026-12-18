@@ -1058,23 +1058,20 @@ footer {
   }
 }
 
-.models-fold {
-  margin-top: 2rem;
+.settings {
+  max-width: 48rem;
 }
-#modelSettings {
-  max-width: 44rem;
-}
-#modelSettings label {
+.settings label {
   display: block;
   margin: 1rem 0 0.3rem;
   font-weight: 650;
 }
-#modelSettings input {
+.settings input {
   width: 100%;
   border: 1px solid var(--hair);
   border-radius: 6px;
   padding: 0.6rem;
 }
-#modelSettings .actions {
+.settings .actions {
   margin: 0.9rem 0;
 }

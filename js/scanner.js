@@ -57,7 +57,7 @@ async function load(name, source, expected) {
     }
   }
   if (model.getClassLabels().join('|') !== expected.join('|') || model.getMetadata().imageSize !== SIDE)
-    throw new Error('The ' + name + ' model needs a 224-pixel image export with these labels in order: ' + expected.join(', ') + '. Check Home → Model sources.');
+    throw new Error('The ' + name + ' model needs a 224-pixel image export with these labels in order: ' + expected.join(', ') + '. Check Configuration → Model sources.');
   return { model, usedFallback };
 }
 
